@@ -74,7 +74,7 @@ five failed requests in a row end the wait with a message chosen by the kind of 
 
 ## What the page reads from the API
 
-Routes: `POST /analyze`, `GET /analyze-result/{task_id}`, `POST /cancel/{task_id}`. Reference: the backend's [docs/api.md](https://github.com/George2199/Defish-backend/blob/master/docs/api.md). The address is `VITE_API_URL`, `/api` when it is not set.
+Routes: `POST /analyze`, `GET /analyze-result/{task_id}`, `POST /cancel/{task_id}`. Reference: the backend's [docs/api.md](https://github.com/GKatzer/Defish-backend/blob/master/docs/api.md). The address is `VITE_API_URL`, `/api` when it is not set.
 
 | Answer | What the page does |
 |---|---|

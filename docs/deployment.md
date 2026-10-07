@@ -1,6 +1,6 @@
 # Deployment
 
-The page is a static build. Everything dynamic is in the API ([Defish-backend](https://github.com/George2199/Defish-backend)).
+The page is a static build. Everything dynamic is in the API ([Defish-backend](https://github.com/GKatzer/Defish-backend)).
 
 Contents: [Build](#build) · [Serving with nginx](#serving-with-nginx) · [Development server](#development-server) · [What was verified](#what-was-verified)
 

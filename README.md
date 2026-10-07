@@ -1,6 +1,6 @@
 # Defish Web Demo
 
-Single-page web client of [**Defish**](https://defish.katzer.ru/): upload a photo of an aquarium (HEIC from a phone is fine), see every detected fish outlined on the picture, and click a fish to get its diagnosis, the model's confidence, how sure the model is, and care advice. It talks to the Defish API ([`Defish-backend`](https://github.com/George2199/Defish-backend)); the models behind it are described in [`Defish-ML-train`](https://github.com/George2199/Defish-ML-train).
+Single-page web client of [**Defish**](https://defish.katzer.ru/): upload a photo of an aquarium (HEIC from a phone is fine), see every detected fish outlined on the picture, and click a fish to get its diagnosis, the model's confidence, how sure the model is, and care advice. It talks to the Defish API ([`Defish-backend`](https://github.com/GKatzer/Defish-backend)); the models behind it are described in [`Defish-ML-train`](https://github.com/GKatzer/Defish-ML-train).
 
 > **Not a veterinary tool.** The classes and advice are hints from a small model.
 
@@ -152,7 +152,7 @@ Requirements: Node 20.19+ or 22.12+ (the requirement of Vite 7; checked with Nod
 **1. Tests, lint and build, no backend needed:**
 
 ```bash
-git clone https://github.com/George2199/Defish-frontend.git && cd Defish-frontend
+git clone https://github.com/GKatzer/Defish-frontend.git && cd Defish-frontend
 npm ci
 npm test               # 44 tests, about a second
 npm run lint
@@ -198,7 +198,7 @@ Checked against the code with `grep -rn "import.meta.env\|process.env" src vite.
 
 ## What the page asks the API
 
-`POST /analyze`, `GET /analyze-result/{task_id}`, `POST /cancel/{task_id}`; the fields it uses and what it does with each answer are in [docs/architecture.md](docs/architecture.md#what-the-page-reads-from-the-api). The routes themselves are documented in the [backend](https://github.com/George2199/Defish-backend/blob/master/docs/api.md).
+`POST /analyze`, `GET /analyze-result/{task_id}`, `POST /cancel/{task_id}`; the fields it uses and what it does with each answer are in [docs/architecture.md](docs/architecture.md#what-the-page-reads-from-the-api). The routes themselves are documented in the [backend](https://github.com/GKatzer/Defish-backend/blob/master/docs/api.md).
 
 ## Repository layout
 
@@ -273,9 +273,9 @@ flowchart LR
 
 | Repository | Role |
 |---|---|
-| [`Defish-ML-train`](https://github.com/George2199/Defish-ML-train) | data work, training and leak-free evaluation of the detector and the classifier; produces the model files |
-| [`Defish-inference`](https://github.com/George2199/Defish-inference) | inference service: letterboxed YOLOv8s detector and DINOv2 + linear classifier on ONNX Runtime, with a confidence gate |
-| [`Defish-backend`](https://github.com/George2199/Defish-backend) | API: upload, task queue, workers, result cache, persistence |
+| [`Defish-ML-train`](https://github.com/GKatzer/Defish-ML-train) | data work, training and leak-free evaluation of the detector and the classifier; produces the model files |
+| [`Defish-inference`](https://github.com/GKatzer/Defish-inference) | inference service: letterboxed YOLOv8s detector and DINOv2 + linear classifier on ONNX Runtime, with a confidence gate |
+| [`Defish-backend`](https://github.com/GKatzer/Defish-backend) | API: upload, task queue, workers, result cache, persistence |
 | `Defish-frontend` (this) | web client: upload, detections drawn over the photo, per-fish diagnosis |
 
 Shared terms: a **detection** is a box around one fish; a **diagnosis** is one of seven classes (`healthy`, `fin_rot`, `dermatomycosis`, `hexamitosis`, `mycobacteriosis`, `oodiniosis`, `plistophorosis`);
@@ -291,4 +291,4 @@ The classifier reaches accuracy 0.57 and top-3 accuracy 0.84 over 138 expert-che
 Developed together with [@powelitelploti](https://github.com/powelitelploti).
 
 License: MIT, see LICENSE.
-Author: George Denisov · [GitHub](https://github.com/George2199) · [Telegram](https://t.me/denisov_george)
+Author: George Denisov · [GitHub](https://github.com/GKatzer) · [Telegram](https://t.me/denisov_george)
