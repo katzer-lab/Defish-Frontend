@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "6821991",
+    "title": "Poecilia retic 090519-8688 kdBdk.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Poecilia_retic_090519-8688_kdBdk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Poecilia_retic_090519-8688_kdBdk.jpg",
+    "author": "Wibowo Djatmiko (Wie146)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "image_width": 1266,
+  "image_height": 785,
+  "photo_sha256": "0be0aa6fec0bf3d84cf190dcbc224ebd12f67c5137b39a2c62e6735ade87c255",
+  "elapsed_seconds": 0.897,
+  "detections": [
+    {
+      "bbox": [
+        76.40596351623536,
+        276.1004833221436,
+        694.5365421295166,
+        470.66045837402345
+      ],
+      "det_confidence": 0.931483268737793,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.43413979896548527,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.43413979896548527
+        },
+        {
+          "label": "oodiniosis",
+          "confidence": 0.3295932636566206
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.12039696827337801
+        }
+      ]
+    },
+    {
+      "bbox": [
+        743.3793106079102,
+        74.63061323165894,
+        1247.649220275879,
+        608.9371589660645
+      ],
+      "det_confidence": 0.7598665952682495,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.8465847924237268,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.8465847924237268
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.07625497297814976
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.037115885374295526
+        }
+      ]
+    }
+  ]
+}

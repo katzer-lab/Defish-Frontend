@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "64293877",
+    "title": "Escalar o pez ángel (Pterophyllum scalare).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Escalar_o_pez_%C3%A1ngel_%28Pterophyllum_scalare%29.jpg/1280px-Escalar_o_pez_%C3%A1ngel_%28Pterophyllum_scalare%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Escalar_o_pez_%C3%A1ngel_(Pterophyllum_scalare).jpg",
+    "author": "Petruss",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "image_width": 1280,
+  "image_height": 1027,
+  "photo_sha256": "998b53437ea820da62bc3207a79c69c196de55b08950d33a01c2387b2cdf563b",
+  "elapsed_seconds": 0.995,
+  "detections": [
+    {
+      "bbox": [
+        308.4397786458333,
+        99.63264973958333,
+        1047.56005859375,
+        1027.0
+      ],
+      "det_confidence": 0.5903425216674805,
+      "class": "healthy",
+      "class_confidence": 0.4658735174643451,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.4658735174643451
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.43648424179645673
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.04738317144042666
+        }
+      ]
+    },
+    {
+      "bbox": [
+        329.25486246744794,
+        590.3392740885416,
+        550.330078125,
+        712.877685546875
+      ],
+      "det_confidence": 0.4175738990306854,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.4585123677553438,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.4585123677553438
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.4319303237450916
+        },
+        {
+          "label": "oodiniosis",
+          "confidence": 0.061261055218307936
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "method": "WCAG relative luminance, selected flat colour pairs; not a full WCAG audit",
+  "pairs": [
+    {
+      "name": "Body",
+      "foreground": "#eef0ff",
+      "background": "#090c1e",
+      "ratio": 17.12
+    },
+    {
+      "name": "Muted on surface",
+      "foreground": "#b6bed9",
+      "background": "#12152c",
+      "ratio": 9.71
+    },
+    {
+      "name": "Primary button",
+      "foreground": "#ffffff",
+      "background": "#6650d6",
+      "ratio": 5.7
+    },
+    {
+      "name": "Primary hover",
+      "foreground": "#ffffff",
+      "background": "#765fe0",
+      "ratio": 4.68
+    },
+    {
+      "name": "Accent",
+      "foreground": "#b9b1ff",
+      "background": "#12152c",
+      "ratio": 9.23
+    },
+    {
+      "name": "Sick prediction",
+      "foreground": "#ffced2",
+      "background": "#392332",
+      "ratio": 10.28
+    },
+    {
+      "name": "Healthy prediction",
+      "foreground": "#c3f4db",
+      "background": "#19382f",
+      "ratio": 10.49
+    }
+  ]
+}

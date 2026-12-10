@@ -186,7 +186,6 @@ const Lightfall = ({
   mouseStrength = 0.5,
   mouseRadius = 1,
   mouseDampening = 0.15,
-  mixBlendMode
 }) => {
   const containerRef = useRef(null);
   const rafRef = useRef(null);
@@ -217,9 +216,6 @@ const Lightfall = ({
     const gl = renderer.gl;
     const canvas = gl.canvas;
 
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
     container.appendChild(canvas);
 
     const { arr, count, avg } = prepColors(colors);
@@ -265,6 +261,7 @@ const Lightfall = ({
     const resize = () => {
       const rect = container.getBoundingClientRect();
       renderer.setSize(rect.width, rect.height);
+      canvas.removeAttribute('style');
       uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1];
     };
 
@@ -365,9 +362,6 @@ const Lightfall = ({
     <div
       ref={containerRef}
       className={`lightfall-container ${className ?? ''}`}
-      style={{
-        ...(mixBlendMode && { mixBlendMode })
-      }}
     />
   );
 };

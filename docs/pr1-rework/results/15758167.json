@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "15758167",
+    "title": "Betta splendens (w) orange 1.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Betta_splendens_%28w%29_orange_1.JPG/1280px-Betta_splendens_%28w%29_orange_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Betta_splendens_(w)_orange_1.JPG",
+    "author": "Bernard Ladenthin",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "image_width": 1280,
+  "image_height": 960,
+  "photo_sha256": "1e5f559eba1ffe20e11aefeb526b24da6589099b1ad69199b2c37fb5bd934de6",
+  "elapsed_seconds": 0.586,
+  "detections": [
+    {
+      "bbox": [
+        5.856201171875,
+        151.609130859375,
+        1158.994140625,
+        687.3665364583334
+      ],
+      "det_confidence": 0.7481786012649536,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.45805206405591675,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.45805206405591675
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.29463420494592824
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.15475725206958632
+        }
+      ]
+    }
+  ]
+}

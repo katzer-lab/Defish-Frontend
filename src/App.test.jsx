@@ -102,7 +102,7 @@ describe('choosing a photo', () => {
 });
 
 describe('result', () => {
-  it('draws one box per fish, green for healthy and red otherwise, scaled to the displayed size', async () => {
+  it('draws one box per fish, green for healthy and red otherwise, in the original image viewBox, which scales with the photo', async () => {
     await showResult();
     fireEvent.load(photo());
 
@@ -111,11 +111,12 @@ describe('result', () => {
     expect(photo()).toHaveAttribute('src', `data:image/jpeg;base64,${PHOTO}`);
     expect(healthy).toHaveAttribute('stroke', 'lime');
     expect(sick).toHaveAttribute('stroke', 'red');
-    // 320 px shown for 640 px natural: every coordinate is halved
-    expect(healthy).toHaveAttribute('x', '50');
-    expect(healthy).toHaveAttribute('width', '100');
-    expect(sick).toHaveAttribute('y', '100');
-    expect(sick).toHaveAttribute('height', '30');
+    expect(document.querySelector('svg.overlay')).toHaveAttribute('viewBox', '0 0 640 480');
+    // The browser scales the SVG and its raw coordinates with the image.
+    expect(healthy).toHaveAttribute('x', '100');
+    expect(healthy).toHaveAttribute('width', '200');
+    expect(sick).toHaveAttribute('y', '200');
+    expect(sick).toHaveAttribute('height', '60');
   });
 
   it('shows a result that came straight from the cache without polling', async () => {
@@ -155,10 +156,23 @@ describe('result', () => {
 
     fireEvent.click(document.querySelectorAll('svg.overlay rect')[0]);
 
-    expect(await screen.findByText('Healthy')).toBeInTheDocument();
+    expect(await screen.findByText('Healthy', { selector: '.diagnosis-badge' })).toBeInTheDocument();
     expect(screen.queryByText(/not sure about this result/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('✕'));
     expect(screen.queryByText('Diagnosis')).not.toBeInTheDocument();
+  });
+
+  it('opens a saved result from the keyboard, focuses the close control and closes with Escape', async () => {
+    render(<App embedded savedResult={{ ...RESULT, photoUrl: '/media/examples/example-01.jpg' }} />);
+    fireEvent.load(photo());
+    const box = document.querySelectorAll('svg.overlay rect')[1];
+    box.focus();
+    fireEvent.keyDown(box, { key: 'Enter' });
+    expect(await screen.findByRole('button', { name: 'Close diagnosis' })).toHaveFocus();
+    expect(document.querySelector('.diagnosis-img')).toHaveAttribute('src', 'data:image/jpeg;base64,CROP');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('region', { name: 'Fish diagnosis' })).not.toBeInTheDocument();
+    expect(box).toHaveFocus();
   });
 
   it('resizes the panel by dragging its edge, between 200 and 800 px', async () => {
@@ -167,18 +181,18 @@ describe('result', () => {
     fireEvent.click(document.querySelectorAll('svg.overlay rect')[0]);
     const panel = await screen.findByText('Diagnosis').then((h) => h.closest('.side-panel'));
     const handle = panel.querySelector('.resize-handle');
-    expect(panel).toHaveStyle({ width: '320px' });
+    expect(panel).toHaveAttribute('data-panel-width', '320');
 
     fireEvent.mouseDown(handle, { clientX: 600 });
     fireEvent.mouseMove(window, { clientX: 500 });
-    expect(panel).toHaveStyle({ width: '420px' });
+    expect(panel).toHaveAttribute('data-panel-width', '420');
     fireEvent.mouseMove(window, { clientX: -900 });
-    expect(panel).toHaveStyle({ width: '800px' });
+    expect(panel).toHaveAttribute('data-panel-width', '800');
     fireEvent.mouseMove(window, { clientX: 1500 });
-    expect(panel).toHaveStyle({ width: '200px' });
+    expect(panel).toHaveAttribute('data-panel-width', '200');
     fireEvent.mouseUp(window);
     fireEvent.mouseMove(window, { clientX: 100 });
-    expect(panel).toHaveStyle({ width: '200px' });    // released: further moves do nothing
+    expect(panel).toHaveAttribute('data-panel-width', '200');    // released: further moves do nothing
   });
 
   it('still shows the diagnosis when the photo is no longer available on the server', async () => {

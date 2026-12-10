@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "1464719",
+    "title": "Guppy-Male-and-Female.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Guppy-Male-and-Female.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Guppy-Male-and-Female.JPG",
+    "author": "Federico Cisnetti",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "image_width": 693,
+  "image_height": 461,
+  "photo_sha256": "40b1d1f38346c50a0c27e7a924bece0d4a6bb7f09b8a82a42bc54ba35f65c12f",
+  "elapsed_seconds": 0.876,
+  "detections": [
+    {
+      "bbox": [
+        40.41026201248169,
+        46.88349895477295,
+        359.3654700279236,
+        237.05288486480714
+      ],
+      "det_confidence": 0.8832551836967468,
+      "class": "healthy",
+      "class_confidence": 0.5611467280552175,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.5611467280552175
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.23149105222232944
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.2051690978449818
+        }
+      ]
+    },
+    {
+      "bbox": [
+        240.92560501098635,
+        244.98038005828857,
+        685.8173789978027,
+        449.7894121170044
+      ],
+      "det_confidence": 0.7798522710800171,
+      "class": "healthy",
+      "class_confidence": 0.9589845756710409,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9589845756710409
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.020074560948356288
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.017141348076368173
+        }
+      ]
+    }
+  ]
+}

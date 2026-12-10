@@ -1,0 +1,39 @@
+{
+  "focusOrder": [
+    {
+      "href": "#main",
+      "outline": "solid",
+      "text": "Skip to content"
+    },
+    {
+      "href": "/",
+      "outline": "solid",
+      "text": "Defish"
+    },
+    {
+      "href": "/",
+      "outline": "solid",
+      "text": "Home"
+    },
+    {
+      "href": "/examples/",
+      "outline": "solid",
+      "text": "Examples"
+    },
+    {
+      "href": "/examples/example-01/",
+      "outline": "solid",
+      "text": "Sample"
+    },
+    {
+      "href": "/diagnose/",
+      "outline": "solid",
+      "text": "Analyze"
+    },
+    {
+      "href": "/contacts/",
+      "outline": "solid",
+      "text": "Contact"
+    }
+  ]
+}

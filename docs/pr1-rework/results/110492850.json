@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "110492850",
+    "title": "Common Goldfish White.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Common_Goldfish_White.jpg/1280px-Common_Goldfish_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Goldfish_White.jpg",
+    "author": "Ry362",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "image_width": 1280,
+  "image_height": 816,
+  "photo_sha256": "bb50e7b9be85ec66891852baecdc3a1fdbaf21ea69ac02b0c762340d179bb1ee",
+  "elapsed_seconds": 0.595,
+  "detections": [
+    {
+      "bbox": [
+        190.74967447916666,
+        91.19439697265625,
+        1260.6417643229167,
+        667.243408203125
+      ],
+      "det_confidence": 0.8843873739242554,
+      "class": "healthy",
+      "class_confidence": 0.7106759814750305,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.7106759814750305
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.24958155071589247
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.016477445586991674
+        }
+      ]
+    }
+  ]
+}

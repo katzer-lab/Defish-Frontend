@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-10",
+  "pages": [
+    {
+      "file": "404.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "contacts/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "diagnose/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-01/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-02/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-03/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-04/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-05/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-06/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-07/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-08/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-09/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-10/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-11/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-12/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-13/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-14/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/example-15/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "examples/index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    },
+    {
+      "file": "index.html",
+      "h1": 1,
+      "main": 1,
+      "styles": [
+        "/assets/style.css"
+      ],
+      "inline": 0,
+      "missing_alt": 0,
+      "bad_links": [],
+      "heading_jumps": 0
+    }
+  ],
+  "examples": 15,
+  "detections": 21,
+  "photo_hashes": "all 15 match",
+  "raw_predictions": "all 21 match",
+  "api_client": "byte-identical to pre-PR1 baseline"
+}

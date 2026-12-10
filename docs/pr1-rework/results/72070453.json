@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "72070453",
+    "title": "Aquarium tropical de Pierrefitte-Nestalas 03082018 Carassius auratus Lionhead goldfish 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_2.jpg/1280px-Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_2.jpg",
+    "author": "Vassil",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "image_width": 1280,
+  "image_height": 914,
+  "photo_sha256": "f568e19b21bf2f34c3f9a299e51cb05ae81341441145b4462dbbb9069d14fc6a",
+  "elapsed_seconds": 0.581,
+  "detections": [
+    {
+      "bbox": [
+        14.880533854166666,
+        183.51713053385416,
+        961.658203125,
+        822.9998372395834
+      ],
+      "det_confidence": 0.8611207008361816,
+      "class": "healthy",
+      "class_confidence": 0.8114381924883171,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.8114381924883171
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.08055691148720893
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.06370525680920419
+        }
+      ]
+    }
+  ]
+}

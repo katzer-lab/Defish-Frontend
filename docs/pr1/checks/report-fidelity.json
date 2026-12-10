@@ -1,0 +1,16 @@
+{
+  "reference_sha256": "3690710e7fb6aa7c9110d61368b4a4fbf43fd3c97596970ced742c2d65bed4de",
+  "preserve_only_parts": 11,
+  "all_preserve_only_parts_identical": true,
+  "section_geometry_identical": true,
+  "settings_only_update_fields": true,
+  "native_TOC": true,
+  "bookmarks": 11,
+  "figures": 11,
+  "scope": "PR1 only; local checks only",
+  "final_pages": 21,
+  "all_11_TOC_page_references_match": true,
+  "all_pages_reviewed": true,
+  "first_page_number_suppressed": true,
+  "reference_and_final_render_compared": true
+}

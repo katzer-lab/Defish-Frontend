@@ -8,9 +8,9 @@ import './App.css';
 // Outside the component: a new array on every render would make Lightfall recreate the WebGL context.
 const LIGHTFALL_COLORS = ['#A6C8FF', '#5227FF', '#FF9FFC'];
 
-function App() {
+function App({ savedResult = null, embedded = false }) {
   const [file, setFile] = useState(null);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(savedResult);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [taskId, setTaskId] = useState(null);
@@ -18,7 +18,7 @@ function App() {
   const abortRef = useRef(null);
   const imgRef = useRef(null);
   const [selectedDet, setSelectedDet] = useState(null);
-  const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
+  const closeRef = useRef(null);
   const [imgNaturalSize, setImgNaturalSize] = useState({
     width: 0,
     height: 0
@@ -30,16 +30,6 @@ function App() {
   const [croppedImage, setCroppedImage] = useState(null);
   const [filePreviewUrl, setFilePreviewUrl] = useState(null);
   const [uploadFile, setUploadFile] = useState(null);
-
-  const scaleX =
-    imgNaturalSize.width
-      ? imgSize.width / imgNaturalSize.width
-      : 1;
-
-  const scaleY =
-    imgNaturalSize.height
-      ? imgSize.height / imgNaturalSize.height
-      : 1;
 
     const onResizeMouseDown = (e) => {
   resizing.current = true;
@@ -92,6 +82,15 @@ useEffect(() => {
 useEffect(() => () => abortRef.current?.abort(), []);
 
 useEffect(() => {
+  if (!selectedDet) return;
+  const opener = document.activeElement;
+  closeRef.current?.focus();
+  const onKey = (event) => { if (event.key === 'Escape') setSelectedDet(null); };
+  window.addEventListener('keydown', onKey);
+  return () => { window.removeEventListener('keydown', onKey); opener?.focus(); };
+}, [selectedDet]);
+
+useEffect(() => {
   if (!file) {
     setFilePreviewUrl(null);
     setUploadFile(null);
@@ -139,22 +138,6 @@ useEffect(() => {
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
 }, [file]);
-
-useEffect(() => {
-  const img = imgRef.current;
-  if (!img) return;
-
-  const observer = new ResizeObserver(() => {
-    setImgSize({
-      width: img.clientWidth,
-      height: img.clientHeight,
-    });
-  });
-
-  observer.observe(img);
-  return () => observer.disconnect();
-}, [result]);
-
 
   const handleUpload = async (e) => {
     e.preventDefault();
@@ -212,8 +195,8 @@ useEffect(() => {
   };
 
   return (
-    <div className="app-shell">
-      <div className="lightfall-bg">
+    <div className={embedded ? "analyzer" : "app-shell"}>
+      {!embedded && <div className="lightfall-bg" aria-hidden="true">
         <Lightfall
           colors={LIGHTFALL_COLORS}
           backgroundColor="#0A29FF"
@@ -231,135 +214,102 @@ useEffect(() => {
           mouseStrength={1}
           mouseRadius={0.1}
         />
-      </div>
+      </div>}
       <div className="app">
-      <h1>🐟 Defish</h1>
+      {!embedded && <h1>Defish</h1>}
       
-  <form onSubmit={handleUpload} className="upload-form">
-  <label className="icon-btn file-btn" title="Choose a file">
+  {!savedResult && <form onSubmit={handleUpload} className="upload-form">
+  <label className="file-btn" title="Choose a file">
+    <span>Choose a photo</span>
     <input
       type="file"
       accept="image/*"
       onChange={(e) => setFile(e.target.files[0])}
-      hidden
+      aria-label="Choose a photo"
     />
-    <svg viewBox="0 0 24 24" className="icon" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="icon" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M21.44 11.05l-9.19 9.19a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.19 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   </label>
 
   {filePreviewUrl && (
-    <img src={filePreviewUrl} alt="" className="file-thumb" />
+    <img src={filePreviewUrl} alt="Preview of the chosen photo" className="file-thumb" />
   )}
 
   {!loading ? (
-    <button type="submit" className="icon-btn submit-btn" disabled={!uploadFile} title="Diagnose">
-      <svg viewBox="0 0 24 24" className="icon triangle-icon" fill="currentColor">
+    <button type="submit" className="button primary submit-btn" disabled={!uploadFile} title="Diagnose">
+      Analyze photo
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="icon triangle-icon" fill="currentColor">
         <path d="M8 5v14l11-7z"/>
       </svg>
     </button>
   ) : (
     <div className="cancel-container">
-      <div className="loader-ring"></div>
+      <span className="loader-ring" aria-hidden="true"></span><span role="status">Analyzing…</span>
       <button type="button" className="cancelBtn" onClick={handleCancel}>
-        <img src="./cancel.png"/>
+        Cancel analysis
       </button>
     </div>
   )}
-</form>
+<span className="file-name">{file?.name || "JPEG, PNG or HEIC · one aquarium photo"}</span>
+</form>}
 
-      {error && <p className="error">{error}</p>}
-      {isCanceled && !loading && <p className="status-note">Analysis canceled.</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+      {isCanceled && !loading && <p className="status-note" role="status">Analysis canceled.</p>}
 
 
       {result && !result.error && result.status !== 'canceled' &&(
         <div className="result">
           <h2>Analysis result:</h2>
-          {/* <p><strong>Diagnosis:</strong> {result.diagnosis}</p>
-          <p><strong>Probability:</strong> {(result.confidence * 100).toFixed(1)}%</p>
-          <p><strong>Recommendations:</strong> {result.recommendations}</p> */}
    <div className="result-content">
-          {result.original_image ? (
-          <div className="image-wrapper">
-            <img
-              ref={imgRef}
-              src={`data:image/jpeg;base64,${result.original_image}`}
-              onLoad={(e) => {
-                const img = e.target;
-                setImgNaturalSize({
-                  width: img.naturalWidth,
-                  height: img.naturalHeight,
-                });
-                // clientWidth/Height are already correct after onLoad with the CSS max-width
-                setImgSize({
-                  width: img.clientWidth,
-                  height: img.clientHeight,
-                });
-              }}
-              style={{ maxWidth: '800px', maxHeight: '600px', width: '100%', height: 'auto' }}
-            />
-            <svg className="overlay"
-                width={imgSize.width}
-                height={imgSize.height}>
-              {result.detections?.map((det, i) => {
-                const x1 = det.x_min ?? det.bbox?.[0] ?? 0;
-                const y1 = det.y_min ?? det.bbox?.[1] ?? 0;
-                const x2 = det.x_max ?? det.bbox?.[2] ?? 0;
-                const y2 = det.y_max ?? det.bbox?.[3] ?? 0;
-                const isHealthy = det.classification_class === 'healthy';
-                const strokeColor = isHealthy ? 'lime' : 'red';
-
-                return (
-                  <rect
-                    key={i}
-                    x={x1 * scaleX}
-                    y={y1 * scaleY}
-                    width={(x2 - x1) * scaleX}
-                    height={(y2 - y1) * scaleY}
-                    fill="transparent"
-                    stroke={strokeColor}
-                    strokeWidth="2"
-                    style={{ cursor: "pointer" }}
+          {(result.photoUrl || result.original_image) ? (
+            <div className="image-wrapper">
+              <img ref={imgRef}
+                src={result.photoUrl || `data:image/jpeg;base64,${result.original_image}`}
+                alt={result.photoAlt || 'Uploaded aquarium photo with detected fish outlined'}
+                onLoad={(e) => setImgNaturalSize({ width: e.target.naturalWidth, height: e.target.naturalHeight })}
+              />
+              <svg className="overlay" aria-label="Detected fish; select a box or a result below"
+                viewBox={`0 0 ${result.image_width || imgNaturalSize.width || 1} ${result.image_height || imgNaturalSize.height || 1}`}>
+                {result.detections?.map((det, i) => (
+                  <rect key={i}
+                    x={det.x_min ?? det.bbox?.[0] ?? 0} y={det.y_min ?? det.bbox?.[1] ?? 0}
+                    width={(det.x_max ?? det.bbox?.[2] ?? 0) - (det.x_min ?? det.bbox?.[0] ?? 0)}
+                    height={(det.y_max ?? det.bbox?.[3] ?? 0) - (det.y_min ?? det.bbox?.[1] ?? 0)}
+                    fill="transparent" stroke={det.classification_class === 'healthy' ? 'lime' : 'red'}
+                    strokeWidth="2" vectorEffect="non-scaling-stroke"
+                    role="button" tabIndex="0"
+                    aria-label={`Fish ${i + 1}: ${classLabel(det.classification_class)}, ${(det.classification_confidence * 100).toFixed(1)} percent`}
                     onClick={() => handleDetClick(det)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleDetClick(det); } }}
                   />
-                );
-              })}
-            </svg>
-          </div>
-          ) : (
-          <div className="no-photo">
-            <p className="notice">The photo is no longer available on the server, but the diagnosis was received:</p>
-            <ul className="detection-list">
-              {result.detections?.map((det, i) => (
-                <li key={i}>
-                  <button type="button" className={`detection-item ${det.classification_class === 'healthy' ? 'healthy' : 'sick'}`}
-                          onClick={() => handleDetClick(det)}>
-                    {classLabel(det.classification_class)}
-                    {' · '}{(det.classification_confidence * 100).toFixed(1)}%
-                  </button>
-                </li>
-              ))}
-              {!result.detections?.length && <li className="notice">{result.recommendations}</li>}
-            </ul>
-          </div>
-          )}
+                ))}
+              </svg>
+            </div>
+          ) : <p className="notice">The photo is no longer available on the server, but the diagnosis was received:</p>}
+          <p className="result-hint">Select a fish to see its crop, confidence, alternative classes and recommendations.</p>
+          <ul className="detection-list">
+            {result.detections?.map((det, i) => (
+              <li key={i}>
+                <button type="button" className={`detection-item ${det.classification_class === 'healthy' ? 'healthy' : 'sick'}`}
+                  onClick={() => handleDetClick(det)}>
+                  {classLabel(det.classification_class)}{' · '}{(det.classification_confidence * 100).toFixed(1)}%
+                  {det.uncertain && <span className="uncertain-label">Uncertain</span>}
+                </button>
+              </li>
+            ))}
+            {!result.detections?.length && <li className="notice">{result.recommendations}</li>}
+          </ul>
       {selectedDet && (
-        <div className="side-panel" style={{ width: panelWidth }}>
+        <section className="side-panel" data-panel-width={panelWidth} aria-label="Fish diagnosis">
           <div className="resize-handle" onMouseDown={onResizeMouseDown} />
-          <button className="side-panel-close" onClick={() => setSelectedDet(null)}>✕</button>
+          <button ref={closeRef} aria-label="Close diagnosis" className="side-panel-close" onClick={() => setSelectedDet(null)}>✕</button>
           <h3>Diagnosis</h3>
           {croppedImage && (
             <img
               className={`diagnosis-img ${selectedDet.classification_class === 'healthy' ? 'healthy' : 'sick'}`}
               src={croppedImage}
-              style={{
-                width: '100%',
-                borderRadius: '8px',
-                marginBottom: '16px',
-                maxHeight: '300px',
-                maxWidth: '100%',
-                objectFit: 'contain',
-              }}
+              alt="Crop of the selected fish"
             />
           )}
           <div className={`diagnosis-badge ${selectedDet.classification_class === 'healthy' ? 'healthy' : 'sick'}`}>
@@ -383,13 +333,13 @@ useEffect(() => {
             <strong>Recommendations:</strong>
             <p>{selectedDet.recommendations}</p>
           </div>
-        </div>
+        </section>
       )}
         </div>
       </div>
       )}
 
-      {result && result.error && <p className="error">{result.error}</p>}
+      {result && result.error && <p className="error" role="alert">{result.error}</p>}
       </div>
     </div>
   );

@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "1785530",
+    "title": "Guppy coppia gialla.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Guppy_coppia_gialla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Guppy_coppia_gialla.jpg",
+    "author": "Marrabbio2",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "image_width": 409,
+  "image_height": 284,
+  "photo_sha256": "3b57b196309636a6b56a7cd4bd7fa20b26fe81be67a74c1e15d6ff451cbae301",
+  "elapsed_seconds": 0.885,
+  "detections": [
+    {
+      "bbox": [
+        193.69016784032183,
+        59.73307514190673,
+        387.7338535308838,
+        251.0533732096354
+      ],
+      "det_confidence": 0.8116985559463501,
+      "class": "healthy",
+      "class_confidence": 0.9998549165665507,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9998549165665507
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.0001163698534041097
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 2.825415582937351e-05
+        }
+      ]
+    },
+    {
+      "bbox": [
+        34.09685516357422,
+        35.80055376688639,
+        278.70221360524494,
+        273.1056580861409
+      ],
+      "det_confidence": 0.5875641107559204,
+      "class": "healthy",
+      "class_confidence": 0.9987615659927991,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9987615659927991
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.001083892572713245
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.00012625815396461476
+        }
+      ]
+    }
+  ]
+}

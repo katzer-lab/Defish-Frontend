@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "22566690",
+    "title": "Common Goldfish in aquarium (金英).JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Common_Goldfish_in_aquarium_%28%E9%87%91%E8%8B%B1%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Goldfish_in_aquarium_(%E9%87%91%E8%8B%B1).JPG",
+    "author": "Bigsmile20",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "image_width": 550,
+  "image_height": 400,
+  "photo_sha256": "5629f4ff83251a125ad74a4633325f3866a559d734ebc77a125db8fb15740db7",
+  "elapsed_seconds": 0.557,
+  "detections": [
+    {
+      "bbox": [
+        202.490234375,
+        124.64899381001791,
+        402.5064786275228,
+        221.3361644744873
+      ],
+      "det_confidence": 0.9156076908111572,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.781743801609593,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.781743801609593
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.1182850800888854
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.03913189623189399
+        }
+      ]
+    }
+  ]
+}

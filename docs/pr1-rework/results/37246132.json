@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "37246132",
+    "title": "Pterophyllum scalare - \"Rio Nanay\" - souche sauvage - Aqua Porte Dorée 01.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_01.JPG/1280px-Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_01.JPG",
+    "author": "Cedricguppy - Loury Cédric",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "image_width": 1280,
+  "image_height": 2272,
+  "photo_sha256": "82d7997906d86a8dc3d8cbe8b6b30449351b58548a115adf5c8c4ddc00c4577a",
+  "elapsed_seconds": 0.6,
+  "detections": [
+    {
+      "bbox": [
+        79.81111704508464,
+        179.02105712890625,
+        1261.0496744791667,
+        1812.9137573242188
+      ],
+      "det_confidence": 0.771966814994812,
+      "class": "healthy",
+      "class_confidence": 0.9953227655361088,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9953227655361088
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.0036323466460397077
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.0009996129161328432
+        }
+      ]
+    }
+  ]
+}

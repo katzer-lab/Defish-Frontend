@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "15758179",
+    "title": "Betta splendens (w) orange 3.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Betta_splendens_%28w%29_orange_3.JPG/1280px-Betta_splendens_%28w%29_orange_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Betta_splendens_(w)_orange_3.JPG",
+    "author": "Bernard Ladenthin",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "image_width": 1280,
+  "image_height": 960,
+  "photo_sha256": "441b7eca4945a24ba81a11ff6a242197208902037075f9adc6ac2d721f67115c",
+  "elapsed_seconds": 0.579,
+  "detections": [
+    {
+      "bbox": [
+        0.0,
+        15.760009765625,
+        1159.7748209635417,
+        920.09375
+      ],
+      "det_confidence": 0.6681274771690369,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.9368778306917944,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.9368778306917944
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.024023181203297477
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.020475669578779946
+        }
+      ]
+    }
+  ]
+}

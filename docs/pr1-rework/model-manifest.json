@@ -1,0 +1,20 @@
+{
+  "run_date": "2026-12-10",
+  "method": "Offline use of existing load_detector/load_classifier and image helpers; same preprocessing, detector thresholds, classifier TTA and chunk size as /analyze. No model changes.",
+  "threads": 4,
+  "models": {
+    "best.onnx": "906c47e66bd3c62a7c15385edd8e16b77c00fddae2fc79a2ba0a13f83ce8473d",
+    "disease_classifier/embedder_dinov2_base.onnx.data": "3f486081d196b7340f734fe2c76ec28f0cf72d34c4690fbc0bda6d7a72510ba1",
+    "disease_classifier/meta.json": "d61c9a6e266451287ed7e18517fa30c0d2b49649c1f3d3d51fa1f53b29d8af2d",
+    "disease_classifier/head_numpy.npz": "cb2214feecf4f03414145e236286b00223b8d063a66490b6fe3a0b5f7e0c4cf1",
+    "disease_classifier/embedder_dinov2_base.onnx": "2ae4ce9853317dc04e8f819244f48e83e6c7f03dd439fde8ded2fddfd0dfbe2b"
+  },
+  "source_sha256": {
+    "core/model_loader.py": "68c3a649fa2278472767dac493e4f6371fa14ffeff76fdc390839a5c6ee2cf43",
+    "inference/detector.py": "06e90ce93d76382932e81be45cf23e6b946c074ab0b7861d547af90be4d4c9da",
+    "inference/classifier.py": "86ab65d2d662987ddc6319173405d6fdf0cb27aa0fa0aa6325202ebefad52fdd",
+    "utils/img.py": "661f04c1370d2e271554e75f482d1809c3017206fe2e208480a1962a5b1ce5c6"
+  },
+  "candidates_analyzed": 33,
+  "selected": 15
+}

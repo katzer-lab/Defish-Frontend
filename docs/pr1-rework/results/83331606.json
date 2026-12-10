@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "83331606",
+    "title": "Ady betta Contoh ikan betta.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Ady_betta_Contoh_ikan_betta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Ady_betta_Contoh_ikan_betta.jpg",
+    "author": "ADY BETTA",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "image_width": 960,
+  "image_height": 720,
+  "photo_sha256": "be1ec73fefd016b8815622cc6b87f27e66175f3c10df42cee6e7a83b07b246f8",
+  "elapsed_seconds": 0.862,
+  "detections": [
+    {
+      "bbox": [
+        560.385009765625,
+        231.8182373046875,
+        937.4832763671875,
+        511.80548095703125
+      ],
+      "det_confidence": 0.9348767995834351,
+      "class": "healthy",
+      "class_confidence": 0.8565610375403577,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.8565610375403577
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.14288964764218884
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.00026599685850809177
+        }
+      ]
+    },
+    {
+      "bbox": [
+        11.586395263671875,
+        47.251434326171875,
+        199.74301147460938,
+        132.12612915039062
+      ],
+      "det_confidence": 0.709966778755188,
+      "class": "healthy",
+      "class_confidence": 0.7252210475780149,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.7252210475780149
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.18346615200787877
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.06700964210586427
+        }
+      ]
+    }
+  ]
+}

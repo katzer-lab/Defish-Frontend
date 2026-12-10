@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "92018010",
+    "title": "Betta Splendens nanCy 1005895.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Betta_Splendens_nanCy_1005895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Betta_Splendens_nanCy_1005895.jpg",
+    "author": "G.Garitan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "image_width": 577,
+  "image_height": 676,
+  "photo_sha256": "1676d8c4d6a298bdd41dea46b9790c912ef7d42a1b7c695baeb0ba1f1bfd3bf9",
+  "elapsed_seconds": 0.582,
+  "detections": [
+    {
+      "bbox": [
+        190.40722109476727,
+        499.6726524353028,
+        521.939215596517,
+        635.9776405334472
+      ],
+      "det_confidence": 0.9031603336334229,
+      "class": "healthy",
+      "class_confidence": 0.9912427746669153,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9912427746669153
+        },
+        {
+          "label": "fin_rot",
+          "confidence": 0.006681086499338823
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.0012185772954817567
+        }
+      ]
+    }
+  ]
+}

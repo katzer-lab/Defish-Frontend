@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "72070452",
+    "title": "Aquarium tropical de Pierrefitte-Nestalas 03082018 Carassius auratus Lionhead goldfish 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_1.jpg/1280px-Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_1.jpg",
+    "author": "Vassil",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "image_width": 1280,
+  "image_height": 1183,
+  "photo_sha256": "e8134258668f2a1997f672d5e5bb104f493570c56f248c3f8a40aca34f5a284e",
+  "elapsed_seconds": 0.999,
+  "detections": [
+    {
+      "bbox": [
+        335.9010416666667,
+        743.1162109375,
+        1135.4322916666667,
+        1036.1565755208333
+      ],
+      "det_confidence": 0.7812685966491699,
+      "class": "healthy",
+      "class_confidence": 0.5765754866560296,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.5765754866560296
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.22754815768992745
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.10376535986695816
+        }
+      ]
+    },
+    {
+      "bbox": [
+        108.86181640625,
+        190.51180013020834,
+        1183.7503255208333,
+        894.814453125
+      ],
+      "det_confidence": 0.6393423080444336,
+      "class": "healthy",
+      "class_confidence": 0.9060251211119523,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9060251211119523
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.06050920228401146
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.016677642667061933
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+[
+  {
+    "id": "example-01",
+    "title": "Orange betta",
+    "date": "2026-12-10",
+    "source": {
+      "id": "15758179",
+      "title": "Betta splendens (w) orange 3.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Betta_splendens_%28w%29_orange_3.JPG/1280px-Betta_splendens_%28w%29_orange_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Betta_splendens_(w)_orange_3.JPG",
+      "author": "Bernard Ladenthin",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "photo_sha256": "441b7eca4945a24ba81a11ff6a242197208902037075f9adc6ac2d721f67115c",
+    "photoUrl": "/media/examples/example-01.jpg",
+    "photoAlt": "Orange betta photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 960,
+    "detections": [
+      {
+        "x_min": 0.0,
+        "y_min": 15.760009765625,
+        "x_max": 1159.7748209635417,
+        "y_max": 920.09375,
+        "classification_class": "mycobacteriosis",
+        "classification_confidence": 0.9368778306917944,
+        "detection_confidence": 0.6681274771690369,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.9368778306917944
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.024023181203297477
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.020475669578779946
+          }
+        ],
+        "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-01.webp"
+  },
+  {
+    "id": "example-02",
+    "title": "Lionhead goldfish",
+    "date": "2026-12-10",
+    "source": {
+      "id": "72070451",
+      "title": "Aquarium tropical de Pierrefitte-Nestalas 03082018 Carassius auratus Lionhead goldfish 3.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_3.jpg/1280px-Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Carassius_auratus_Lionhead_goldfish_3.jpg",
+      "author": "Vassil",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "photo_sha256": "d5595bb111d1ea2148a4948503343163f7aba05c15ee79ac1f468806b77ffe94",
+    "photoUrl": "/media/examples/example-02.jpg",
+    "photoAlt": "Lionhead goldfish photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 1280,
+    "detections": [
+      {
+        "x_min": 164.86637369791666,
+        "y_min": 267.7578531901042,
+        "x_max": 996.52197265625,
+        "y_max": 1217.4095052083333,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9210884083254125,
+        "detection_confidence": 0.7037326097488403,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9210884083254125
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.06615413051672679
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.012429611887784223
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-02.webp"
+  },
+  {
+    "id": "example-03",
+    "title": "White goldfish",
+    "date": "2026-12-10",
+    "source": {
+      "id": "110492850",
+      "title": "Common Goldfish White.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Common_Goldfish_White.jpg/1280px-Common_Goldfish_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Common_Goldfish_White.jpg",
+      "author": "Ry362",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "photo_sha256": "bb50e7b9be85ec66891852baecdc3a1fdbaf21ea69ac02b0c762340d179bb1ee",
+    "photoUrl": "/media/examples/example-03.jpg",
+    "photoAlt": "White goldfish photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 816,
+    "detections": [
+      {
+        "x_min": 190.74967447916666,
+        "y_min": 91.19439697265625,
+        "x_max": 1260.6417643229167,
+        "y_max": 667.243408203125,
+        "classification_class": "healthy",
+        "classification_confidence": 0.7106759814750305,
+        "detection_confidence": 0.8843873739242554,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.7106759814750305
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.24958155071589247
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.016477445586991674
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-03.webp"
+  },
+  {
+    "id": "example-04",
+    "title": "Guppy pair",
+    "date": "2026-12-10",
+    "source": {
+      "id": "1785530",
+      "title": "Guppy coppia gialla.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Guppy_coppia_gialla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Guppy_coppia_gialla.jpg",
+      "author": "Marrabbio2",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "photo_sha256": "3b57b196309636a6b56a7cd4bd7fa20b26fe81be67a74c1e15d6ff451cbae301",
+    "photoUrl": "/media/examples/example-04.jpg",
+    "photoAlt": "Guppy pair photographed in an aquarium",
+    "image_width": 409,
+    "image_height": 284,
+    "detections": [
+      {
+        "x_min": 193.69016784032183,
+        "y_min": 59.73307514190673,
+        "x_max": 387.7338535308838,
+        "y_max": 251.0533732096354,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9998549165665507,
+        "detection_confidence": 0.8116985559463501,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9998549165665507
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.0001163698534041097
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 2.825415582937351e-05
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      },
+      {
+        "x_min": 34.09685516357422,
+        "y_min": 35.80055376688639,
+        "x_max": 278.70221360524494,
+        "y_max": 273.1056580861409,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9987615659927991,
+        "detection_confidence": 0.5875641107559204,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9987615659927991
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.001083892572713245
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.00012625815396461476
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-04.webp"
+  },
+  {
+    "id": "example-05",
+    "title": "Male and female guppies",
+    "date": "2026-12-10",
+    "source": {
+      "id": "1464719",
+      "title": "Guppy-Male-and-Female.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Guppy-Male-and-Female.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Guppy-Male-and-Female.JPG",
+      "author": "Federico Cisnetti",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "photo_sha256": "40b1d1f38346c50a0c27e7a924bece0d4a6bb7f09b8a82a42bc54ba35f65c12f",
+    "photoUrl": "/media/examples/example-05.jpg",
+    "photoAlt": "Male and female guppies photographed in an aquarium",
+    "image_width": 693,
+    "image_height": 461,
+    "detections": [
+      {
+        "x_min": 40.41026201248169,
+        "y_min": 46.88349895477295,
+        "x_max": 359.3654700279236,
+        "y_max": 237.05288486480714,
+        "classification_class": "healthy",
+        "classification_confidence": 0.5611467280552175,
+        "detection_confidence": 0.8832551836967468,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.5611467280552175
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.23149105222232944
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.2051690978449818
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      },
+      {
+        "x_min": 240.92560501098635,
+        "y_min": 244.98038005828857,
+        "x_max": 685.8173789978027,
+        "y_max": 449.7894121170044,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9589845756710409,
+        "detection_confidence": 0.7798522710800171,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9589845756710409
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.020074560948356288
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.017141348076368173
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-05.webp"
+  },
+  {
+    "id": "example-06",
+    "title": "Guppy close-up",
+    "date": "2026-12-10",
+    "source": {
+      "id": "26431744",
+      "title": "Guppy Poecilia reticulata.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Guppy_Poecilia_reticulata.jpg/1280px-Guppy_Poecilia_reticulata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Guppy_Poecilia_reticulata.jpg",
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "photo_sha256": "31b071e5327a4b4052946b7991ced65f617e0c5f51653f7e35cc82356bf21dc7",
+    "photoUrl": "/media/examples/example-06.jpg",
+    "photoAlt": "Guppy close-up photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 795,
+    "detections": [
+      {
+        "x_min": 143.684814453125,
+        "y_min": 216.06241861979166,
+        "x_max": 1142.9667154947917,
+        "y_max": 575.2352701822916,
+        "classification_class": "mycobacteriosis",
+        "classification_confidence": 0.48069338051612265,
+        "detection_confidence": 0.8384643197059631,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.48069338051612265
+          },
+          {
+            "label": "healthy",
+            "confidence": 0.45477160146774476
+          },
+          {
+            "label": "oodiniosis",
+            "confidence": 0.033361359178257825
+          }
+        ],
+        "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-06.webp"
+  },
+  {
+    "id": "example-07",
+    "title": "Two guppies",
+    "date": "2026-12-10",
+    "source": {
+      "id": "6821991",
+      "title": "Poecilia retic 090519-8688 kdBdk.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Poecilia_retic_090519-8688_kdBdk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Poecilia_retic_090519-8688_kdBdk.jpg",
+      "author": "Wibowo Djatmiko (Wie146)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "photo_sha256": "0be0aa6fec0bf3d84cf190dcbc224ebd12f67c5137b39a2c62e6735ade87c255",
+    "photoUrl": "/media/examples/example-07.jpg",
+    "photoAlt": "Two guppies photographed in an aquarium",
+    "image_width": 1266,
+    "image_height": 785,
+    "detections": [
+      {
+        "x_min": 76.40596351623536,
+        "y_min": 276.1004833221436,
+        "x_max": 694.5365421295166,
+        "y_max": 470.66045837402345,
+        "classification_class": "mycobacteriosis",
+        "classification_confidence": 0.43413979896548527,
+        "detection_confidence": 0.931483268737793,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.43413979896548527
+          },
+          {
+            "label": "oodiniosis",
+            "confidence": 0.3295932636566206
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.12039696827337801
+          }
+        ],
+        "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves."
+      },
+      {
+        "x_min": 743.3793106079102,
+        "y_min": 74.63061323165894,
+        "x_max": 1247.649220275879,
+        "y_max": 608.9371589660645,
+        "classification_class": "mycobacteriosis",
+        "classification_confidence": 0.8465847924237268,
+        "detection_confidence": 0.7598665952682495,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.8465847924237268
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.07625497297814976
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.037115885374295526
+          }
+        ],
+        "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-07.webp"
+  },
+  {
+    "id": "example-08",
+    "title": "Golden angelfish",
+    "date": "2026-12-10",
+    "source": {
+      "id": "183370514",
+      "title": "Pterophyllum scalare 03.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Pterophyllum_scalare_03.jpg/1280px-Pterophyllum_scalare_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_03.jpg",
+      "author": "Versions111",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "photo_sha256": "83af50279b013765d8f830bae6df5a8a5cf34cc71d473861bc318213d970cedd",
+    "photoUrl": "/media/examples/example-08.jpg",
+    "photoAlt": "Golden angelfish photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 1315,
+    "detections": [
+      {
+        "x_min": 168.39792696634927,
+        "y_min": 218.16407012939453,
+        "x_max": 1024.4463195800781,
+        "y_max": 1185.01008160909,
+        "classification_class": "healthy",
+        "classification_confidence": 0.568678736196683,
+        "detection_confidence": 0.6845177412033081,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.568678736196683
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.28725255642170955
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.13576871315571828
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-08.webp"
+  },
+  {
+    "id": "example-09",
+    "title": "Angelfish group",
+    "date": "2026-12-10",
+    "source": {
+      "id": "37246134",
+      "title": "Pterophyllum scalare - \"Rio Nanay\" - souche sauvage - Aqua Porte Dorée 02.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_02.JPG/1280px-Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_02.JPG",
+      "author": "Cedricguppy - Loury Cédric",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "photo_sha256": "d6294ec513a1f9552ff9119c5ab444e653b528b255a33448b73813d7aaddad0f",
+    "photoUrl": "/media/examples/example-09.jpg",
+    "photoAlt": "Angelfish group photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 721,
+    "detections": [
+      {
+        "x_min": 146.8781534830729,
+        "y_min": 93.150634765625,
+        "x_max": 542.602783203125,
+        "y_max": 582.0831705729166,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9969417438920536,
+        "detection_confidence": 0.9237704277038574,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9969417438920536
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.0019015205464150452
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.0009455059305506707
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      },
+      {
+        "x_min": 600.56005859375,
+        "y_min": 48.18603515625,
+        "x_max": 1042.6393229166667,
+        "y_max": 644.1827799479166,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9914729314943225,
+        "detection_confidence": 0.8822846412658691,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9914729314943225
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.00777508905944493
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.0006472789203313807
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      },
+      {
+        "x_min": 1053.7900390625,
+        "y_min": 165.11787923177084,
+        "x_max": 1199.2412109375,
+        "y_max": 676.7513020833334,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9997743271113555,
+        "detection_confidence": 0.5111406445503235,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9997743271113555
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 6.86606890709872e-05
+          },
+          {
+            "label": "oodiniosis",
+            "confidence": 4.499526082270651e-05
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-09.webp"
+  },
+  {
+    "id": "example-10",
+    "title": "Angelfish close-up",
+    "date": "2026-12-10",
+    "source": {
+      "id": "37246137",
+      "title": "Pterophyllum scalare - \"Rio Nanay\" - souche sauvage - Aqua Porte Dorée 06.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_06.JPG/1280px-Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_06.JPG",
+      "author": "Cedricguppy - Loury Cédric",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "photo_sha256": "59931fb9919553acb883e39ae09bb3f3146e25f853885f1c95cd2f359bb4ea00",
+    "photoUrl": "/media/examples/example-10.jpg",
+    "photoAlt": "Angelfish close-up photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 721,
+    "detections": [
+      {
+        "x_min": 0.0,
+        "y_min": 0.0,
+        "x_max": 1016.5048014322916,
+        "y_max": 721.0,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9548711451525577,
+        "detection_confidence": 0.8364644050598145,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9548711451525577
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.024824374040251757
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.016948760757962256
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-10.webp"
+  },
+  {
+    "id": "example-11",
+    "title": "Goldfish profile",
+    "date": "2026-12-10",
+    "source": {
+      "id": "95119266",
+      "title": "Carassius auratus auratus (goldfish) 1.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Carassius_auratus_auratus_%28goldfish%29_1.jpg/1280px-Carassius_auratus_auratus_%28goldfish%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Carassius_auratus_auratus_(goldfish)_1.jpg",
+      "author": "James St. John",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "photo_sha256": "7b49103fbcbb8cc0699848acd4d62a4514d01c6fd9b235d21733a83881399563",
+    "photoUrl": "/media/examples/example-11.jpg",
+    "photoAlt": "Goldfish profile photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 797,
+    "detections": [
+      {
+        "x_min": 39.605712890625,
+        "y_min": 75.708740234375,
+        "x_max": 1220.4483235677083,
+        "y_max": 699.14501953125,
+        "classification_class": "healthy",
+        "classification_confidence": 0.36660388390143595,
+        "detection_confidence": 0.8397625684738159,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.36660388390143595
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.3659330639723868
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.09143248442951174
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-11.webp"
+  },
+  {
+    "id": "example-12",
+    "title": "Goldfish pair",
+    "date": "2026-12-10",
+    "source": {
+      "id": "95119268",
+      "title": "Carassius auratus auratus (goldfish) 2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Carassius_auratus_auratus_%28goldfish%29_2.jpg/1280px-Carassius_auratus_auratus_%28goldfish%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Carassius_auratus_auratus_(goldfish)_2.jpg",
+      "author": "James St. John",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "photo_sha256": "3912860599b159c39980a4e8b805ddfadb73b0eb2325f13e6781a0c2f1cf763e",
+    "photoUrl": "/media/examples/example-12.jpg",
+    "photoAlt": "Goldfish pair photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 853,
+    "detections": [
+      {
+        "x_min": 0.0,
+        "y_min": 27.352457682291668,
+        "x_max": 1182.878662109375,
+        "y_max": 787.3715006510416,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9514224446966819,
+        "detection_confidence": 0.8472307920455933,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9514224446966819
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.03660696843348
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.00643874031255943
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      },
+      {
+        "x_min": 3.3906656901041665,
+        "y_min": 583.7843424479166,
+        "x_max": 668.6927083333334,
+        "y_max": 850.7566731770834,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9736967349078752,
+        "detection_confidence": 0.3353115916252136,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9736967349078752
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.012127886185134697
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.006626765843385826
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-12.webp"
+  },
+  {
+    "id": "example-13",
+    "title": "Goldfish near the surface",
+    "date": "2026-12-10",
+    "source": {
+      "id": "128685791",
+      "title": "Carassius auratus 197778318.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Carassius_auratus_197778318.jpg/1280px-Carassius_auratus_197778318.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Carassius_auratus_197778318.jpg",
+      "author": "Jackson Kusack",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "photo_sha256": "3d65d362d76f5451ac02ae34b1b7c166e84ea056e8669aa447002d0c1782cb8a",
+    "photoUrl": "/media/examples/example-13.jpg",
+    "photoAlt": "Goldfish near the surface photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 853,
+    "detections": [
+      {
+        "x_min": 157.52848307291666,
+        "y_min": 275.1226399739583,
+        "x_max": 1280.0,
+        "y_max": 538.7569173177084,
+        "classification_class": "dermatomycosis",
+        "classification_confidence": 0.5866849690072081,
+        "detection_confidence": 0.2986697256565094,
+        "uncertain": true,
+        "top3": [
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.5866849690072081
+          },
+          {
+            "label": "oodiniosis",
+            "confidence": 0.22125237922249671
+          },
+          {
+            "label": "mycobacteriosis",
+            "confidence": 0.12618795213114972
+          }
+        ],
+        "recommendations": "Dermatomycosis. Recommendations: antifungal medication (antifungal baths based on malachite green or formalin), isolation of the sick fish, better water quality and aquarium hygiene."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-13.webp"
+  },
+  {
+    "id": "example-14",
+    "title": "Red and blue betta",
+    "date": "2026-12-10",
+    "source": {
+      "id": "50468107",
+      "title": "Betta splendens , Brazil.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Betta_splendens_%2C_Brazil.jpg/1280px-Betta_splendens_%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Betta_splendens_,_Brazil.jpg",
+      "author": "Sérgio Valle Duarte  .mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progressive,#6485d1);background-color:var(--background-color-neutral-subtle,#fbfcff);color:var(--color-base,#202122);box-sizing:border-box;border-inline-start-width:8px}.mw-parser-output .messagebox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .mbox-warning,.mw-parser-output .mbox-speedy{border:2px solid var(--border-color-error,#b22222);background:var(--background-color-error-subtle,#ffdbdb);border-inline-start-width:8px}.mw-parser-output .mbox-serious,.mw-parser-output .mbox-delete,.mw-parser-output .mbox-stop{border:2px solid var(--border-color-error,#b22222);border-inline-start-width:8px}.mw-parser-output .mbox-issue,.mw-parser-output .mbox-content{border:2px solid #f28500;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-query,.mw-parser-output .mbox-style{border:2px solid #f4c430;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-shit{border:2px solid #960;border-inline-start-width:8px}.mw-parser-output .mbox-license{border:2px solid #88a;border-inline-start-width:initial}.mw-parser-output .mbox-legal{border:2px solid var(--border-color-notice,#666);background:var(--background-color-base,#fff);border-inline-start-width:8px}.mw-parser-output .mbox-honor{border:2px solid #ca3;background:var(--background-color-warning-subtle,#fcf4db);border-inline-start-width:8px}.mw-parser-output .mbox-growth{border:2px solid #8d4;background:var(--background-color-success-subtle,#d5fdf4);border-inline-start-width:8px}.mw-parser-output .mbox-move{border:2px solid #93c;border-inline-start-width:8px}.mw-parser-output .mbox-protection,.mw-parser-output .mbox-message{border:2px solid var(--border-color-base,#aaa);border-inline-start-width:8px}.mw-parser-output .messagebox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .messagebox .mbox-image{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0.9em;padding-inline-end:0;text-align:center}.mw-parser-output .messagebox .mbox-imageright{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0;padding-inline-end:0.9em;text-align:center}.mw-parser-output .messagebox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .messagebox .mbox-invalid-type{text-align:center}@media(min-width:720px){.mw-parser-output .messagebox{margin:4px 10%}.mw-parser-output .messagebox.mbox-small{clear:right;float:right;margin:4px 0 4px 1em;width:238px}}body.skin--responsive .mw-parser-output table.messagebox img{max-width:none!important}Wikidata has entry Sergio Valle Duarte (Q16269994) with data related to this item.",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "photo_sha256": "3697c3383e9add4b3d431af34922240c09a91cd696ef745615137f20129dbed8",
+    "photoUrl": "/media/examples/example-14.jpg",
+    "photoAlt": "Red and blue betta photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 853,
+    "detections": [
+      {
+        "x_min": 64.60575358072917,
+        "y_min": 392.6765950520833,
+        "x_max": 445.9867757161458,
+        "y_max": 685.2957356770834,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9445888608458731,
+        "detection_confidence": 0.9324449300765991,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9445888608458731
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.0539421751588934
+          },
+          {
+            "label": "dermatomycosis",
+            "confidence": 0.0007887994940181556
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-14.webp"
+  },
+  {
+    "id": "example-15",
+    "title": "Striped angelfish",
+    "date": "2026-12-10",
+    "source": {
+      "id": "37246139",
+      "title": "Pterophyllum scalare - \"Rio Nanay\" - souche sauvage - Aqua Porte Dorée 07.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_07.JPG/1280px-Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_-_%22Rio_Nanay%22_-_souche_sauvage_-_Aqua_Porte_Dor%C3%A9e_07.JPG",
+      "author": "Cedricguppy - Loury Cédric",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "photo_sha256": "5b862f6aebe1d6b69f7cbf16f9165063c394c7f6a0137c4c2d4685b648dbe6b1",
+    "photoUrl": "/media/examples/example-15.jpg",
+    "photoAlt": "Striped angelfish photographed in an aquarium",
+    "image_width": 1280,
+    "image_height": 2272,
+    "detections": [
+      {
+        "x_min": 143.79637858072917,
+        "y_min": 181.17798258463543,
+        "x_max": 1280.0,
+        "y_max": 2040.9483886718751,
+        "classification_class": "healthy",
+        "classification_confidence": 0.9873692159191312,
+        "detection_confidence": 0.7544451951980591,
+        "uncertain": false,
+        "top3": [
+          {
+            "label": "healthy",
+            "confidence": 0.9873692159191312
+          },
+          {
+            "label": "fin_rot",
+            "confidence": 0.010582721699210398
+          },
+          {
+            "label": "hexamitosis",
+            "confidence": 0.0013529119200151487
+          }
+        ],
+        "recommendations": "The fish is healthy. Keep up the optimal conditions: temperature 24-26°C, pH 6.5-7.5, regular water changes."
+      }
+    ],
+    "thumbnailUrl": "/media/thumbs/example-15.webp"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "desktop": {
+    "attribute": "420",
+    "focused": "Close diagnosis",
+    "width": "420px"
+  },
+  "mobile": {
+    "cropLoaded": true,
+    "panel": "360px",
+    "scrollWidth": 345,
+    "width": 360
+  }
+}

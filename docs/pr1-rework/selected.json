@@ -1,0 +1,122 @@
+[
+  {
+    "id": "example-01",
+    "title": "Orange betta",
+    "photo": "photos/15758179.jpg",
+    "result": "results/15758179.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-02",
+    "title": "Lionhead goldfish",
+    "photo": "photos/72070451.jpg",
+    "result": "results/72070451.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-03",
+    "title": "White goldfish",
+    "photo": "photos/110492850.jpg",
+    "result": "results/110492850.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-04",
+    "title": "Guppy pair",
+    "photo": "photos/1785530.jpg",
+    "result": "results/1785530.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-05",
+    "title": "Male and female guppies",
+    "photo": "photos/1464719.jpg",
+    "result": "results/1464719.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-06",
+    "title": "Guppy close-up",
+    "photo": "photos/26431744.jpg",
+    "result": "results/26431744.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-07",
+    "title": "Two guppies",
+    "photo": "photos/6821991.jpg",
+    "result": "results/6821991.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-08",
+    "title": "Golden angelfish",
+    "photo": "photos/183370514.jpg",
+    "result": "results/183370514.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-09",
+    "title": "Angelfish group",
+    "photo": "photos/37246134.jpg",
+    "result": "results/37246134.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-10",
+    "title": "Angelfish close-up",
+    "photo": "photos/37246137.jpg",
+    "result": "results/37246137.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-11",
+    "title": "Goldfish profile",
+    "photo": "photos/95119266.jpg",
+    "result": "results/95119266.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-12",
+    "title": "Goldfish pair",
+    "photo": "photos/95119268.jpg",
+    "result": "results/95119268.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-13",
+    "title": "Goldfish near the surface",
+    "photo": "photos/128685791.jpg",
+    "result": "results/128685791.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-14",
+    "title": "Red and blue betta",
+    "photo": "photos/50468107.jpg",
+    "result": "results/50468107.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  },
+  {
+    "id": "example-15",
+    "title": "Striped angelfish",
+    "photo": "photos/37246139.jpg",
+    "result": "results/37246139.json",
+    "run_date": "2026-12-10",
+    "selection_reason": "Visually inspected: detector boxes locate visible fish. Classifications and uncertainty are preserved as returned; disease ground truth is not established."
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "27472764",
+    "title": "Golomines (Poecilia reticulata) en Guadeloupe - 6.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Golomines_%28Poecilia_reticulata%29_en_Guadeloupe_-_6.jpg/1280px-Golomines_%28Poecilia_reticulata%29_en_Guadeloupe_-_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Golomines_(Poecilia_reticulata)_en_Guadeloupe_-_6.jpg",
+    "author": "Sky99",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "image_width": 1280,
+  "image_height": 524,
+  "photo_sha256": "2e5acb5e5b7eb3172e12f6f789aa44cbdfd9f96faf5b9ded19eb7089ca7d837e",
+  "elapsed_seconds": 0.578,
+  "detections": [
+    {
+      "bbox": [
+        111.33038330078125,
+        78.45939127604167,
+        678.52587890625,
+        275.3314615885417
+      ],
+      "det_confidence": 0.8400915861129761,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.8641773994278333,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.8641773994278333
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.06299030205752955
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.03493627825551023
+        }
+      ]
+    }
+  ]
+}

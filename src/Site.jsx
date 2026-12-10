@@ -1,0 +1,124 @@
+import App from './App.jsx';
+import Lightfall from './Lightfall.jsx';
+import { classLabel } from './classLabels.js';
+import examples from './examples.json';
+
+const COLORS = ['#A6C8FF', '#5227FF', '#FF9FFC'];
+const HOME_IDS = ['example-01', 'example-02', 'example-04', 'example-07', 'example-08', 'example-09'];
+const percent = (n) => `${(n * 100).toFixed(1)}%`;
+const pathFor = (example) => `/examples/${example.id}/`;
+
+function BoxPhoto({ example, eager = false }) {
+  return <div className="case-photo">
+    <img src={example.thumbnailUrl || example.photoUrl} width={example.image_width} height={example.image_height}
+      alt={example.photoAlt} loading={eager ? 'eager' : 'lazy'} />
+    <svg viewBox={`0 0 ${example.image_width} ${example.image_height}`} aria-hidden="true">
+      {example.detections.map((d, i) => <rect key={i} x={d.x_min} y={d.y_min}
+        width={d.x_max - d.x_min} height={d.y_max - d.y_min} fill="none"
+        stroke={d.classification_class === 'healthy' ? 'lime' : 'red'}
+        strokeWidth="2" vectorEffect="non-scaling-stroke" />)}
+    </svg>
+  </div>;
+}
+
+function Predictions({ example }) {
+  return <ul className="prediction-list">{example.detections.map((d, i) =>
+    <li key={i}><span>{classLabel(d.classification_class)}</span><span>{percent(d.classification_confidence)}{d.uncertain && <span className="uncertain-label">Uncertain</span>}</span></li>
+  )}</ul>;
+}
+
+function ExampleCard({ example }) {
+  return <article className="case-card">
+    <a className="case-image-link" href={pathFor(example)} aria-label={`Open ${example.title}`}><BoxPhoto example={example} /></a>
+    <div className="case-card-body">
+      <p className="eyebrow">Model prediction</p>
+      <h3><a href={pathFor(example)}>{example.title}</a></h3>
+      <Predictions example={example} />
+      <a className="text-link" href={pathFor(example)}>View diagnosis <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>;
+}
+
+function ExampleGrid({ items }) {
+  return <div className="case-grid">{items.map((example) => <ExampleCard key={example.id} example={example} />)}</div>;
+}
+
+function PageIntro({ label, title, children }) {
+  return <header className="page-intro"><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{children}</p></header>;
+}
+
+function Home() {
+  const example = examples[0];
+  return <>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy"><p className="eyebrow">A closer look at aquarium health</p>
+        <h1 id="hero-title">Find fish.<br /><span>Check for disease.</span></h1>
+        <p className="lead">One photo, a result for each fish. Defish locates fish in your aquarium and suggests a possible condition, with confidence and alternative predictions.</p>
+        <div className="button-row"><a className="button primary" href="/diagnose/">Analyze a photo <span aria-hidden="true">↗</span></a><a className="button secondary" href="/examples/">Explore examples</a></div>
+        <p className="small muted">JPEG, PNG and HEIC · per-fish results</p>
+      </div>
+      <article className="hero-result"><a href={pathFor(example)} aria-label="Open the orange betta diagnosis"><BoxPhoto example={example} eager /></a>
+        <div className="hero-result-caption"><div><p className="eyebrow">Model prediction</p><h2>{classLabel(example.detections[0].classification_class)}</h2></div><strong>{percent(example.detections[0].classification_confidence)}</strong></div>
+        <p className="hero-note">Orange betta <span>Open the outlined result ↗</span></p>
+      </article>
+    </section>
+    <section className="steps" aria-label="How it works"><article><span className="step-number">01</span><h2>Upload a photo</h2><p>Keep the fish visible and the photo in focus.</p></article><article><span className="step-number">02</span><h2>Select a fish</h2><p>Each detected fish gets its own outline.</p></article><article><span className="step-number">03</span><h2>Inspect the result</h2><p>See the crop, confidence, alternatives and advice.</p></article></section>
+    <section className="section" aria-labelledby="home-examples"><div className="section-heading"><div><p className="eyebrow">From photo to prediction</p><h2 id="home-examples">See what a result looks like</h2></div><a className="text-link" href="/examples/">All 15 examples <span aria-hidden="true">↗</span></a></div>
+      <ExampleGrid items={HOME_IDS.map((id) => examples.find((e) => e.id === id))} />
+    </section>
+    <aside className="model-note"><h2>A prediction needs context</h2><p>These are real outputs from the Defish models. A predicted class is a hint, not a confirmed diagnosis. Uncertain results stay marked; a fish health professional can help interpret symptoms.</p></aside>
+  </>;
+}
+
+function Catalogue() {
+  return <><PageIntro label="Diagnostic examples" title="A result for every fish">Explore 15 photographs analyzed by the existing Defish pipeline. Open an example to inspect its boxes and per-fish predictions.</PageIntro>
+    <section className="filter-panel" aria-labelledby="filter-title"><h2 id="filter-title">Browse examples</h2><p className="small muted">Filter and sort controls are a layout preview for this practical.</p>
+      <div className="filter-fields"><label>Search<input type="search" placeholder="Fish or predicted condition" disabled /></label><label>Predicted class<select disabled defaultValue="all"><option value="all">All predictions</option><option>Fin rot</option><option>Mycobacteriosis</option><option>Healthy</option></select></label><label>Sort by<select disabled defaultValue="curated"><option value="curated">Curated order</option><option>Confidence</option></select></label></div>
+    </section><div className="section-heading compact"><h2>15 prepared analyses</h2><span className="small muted">Model run: 10 December 2026</span></div><ExampleGrid items={examples} />
+    <p className="small muted source-note">Photographs: Wikimedia Commons. Author, licence and source are listed with each example. Classifications are model predictions; disease ground truth is not established.</p>
+  </>;
+}
+
+function ExampleDetail({ example }) {
+  return <><nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/examples/">Examples</a><span aria-hidden="true">/</span><span>{example.title}</span></nav>
+    <PageIntro label="Prepared diagnostic example" title={example.title}>A real model output, recorded on 10 December 2026. Select a box or a prediction to inspect the individual fish.</PageIntro>
+    <div className="detail-grid"><article className="detail-view"><App embedded savedResult={example} /></article>
+      <aside className="detail-meta"><section><h2>About this result</h2><dl><div><dt>Pipeline</dt><dd>Fish detection → condition classification</dd></div><div><dt>Photo size</dt><dd>{example.image_width} × {example.image_height} px</dd></div><div><dt>Fish detected</dt><dd>{example.detections.length}</dd></div><div><dt>Model predictions</dt><dd>{[...new Set(example.detections.map((d) => classLabel(d.classification_class)))].join(', ')}</dd></div></dl><p className="small muted">The confidence describes the classifier output. It does not confirm a disease. Low-confidence predictions keep their original uncertainty flag.</p></section>
+      <section className="photo-credit"><h2>Photograph</h2><p>{example.source.title}</p><p>By {example.source.author}</p><p><a href={example.source.page}>Original on Wikimedia Commons</a></p><p><a href={example.source.license_url}>{example.source.license}</a></p><p className="small muted">Resized Commons image, without retouching. Outlines are displayed separately.</p></section></aside></div>
+    <div className="callout"><div><h2>Try your own aquarium photo</h2><p>The same per-fish view is available in the analyzer.</p></div><a className="button primary" href="/diagnose/">Open Analyze ↗</a></div>
+  </>;
+}
+
+function Analyze() {
+  return <><PageIntro label="Photo analysis" title="Take a closer look">Upload an aquarium photo. When the result is ready, select a fish outline to see its predicted condition and confidence.</PageIntro>
+    <section className="analysis-workspace" aria-labelledby="upload-title"><div className="section-heading compact"><h2 id="upload-title">Your aquarium photo</h2><span className="pill">JPEG · PNG · HEIC</span></div><App embedded /><p className="small muted">Analysis uses the configured Defish API. Your upload is not added to the public examples catalogue.</p></section>
+    <section className="section" aria-labelledby="prepared-title"><div className="section-heading"><div><p className="eyebrow">Explore before uploading</p><h2 id="prepared-title">Prepared results</h2></div><a className="text-link" href="/examples/">Browse catalogue ↗</a></div><ExampleGrid items={examples.slice(0, 3)} /></section>
+    <section className="summary" aria-label="Prepared example dataset"><div><strong>15</strong><span>analyzed photos</span></div><div><strong>21</strong><span>fish detections</span></div><div><strong>3</strong><span>predicted classes represented</span></div><p>Summary of the prepared examples above.<br />Local model run: 10 December 2026.</p></section>
+  </>;
+}
+
+function Contact() {
+  return <><PageIntro label="Get in touch" title="Contact Defish">Questions about the project or a result? The contact details and feedback form below are placeholders for this practical.</PageIntro>
+    <div className="contact-grid"><article className="contact-details"><h2>A closer look starts here</h2><p>Defish connects aquarium photographs with per-fish model predictions.</p><dl><div><dt>Address</dt><dd>[Project address]</dd></div><div><dt>Phone</dt><dd>[Contact phone]</dd></div><div><dt>Email</dt><dd>[Contact email]</dd></div><div><dt>Hours</dt><dd>[Contact hours]</dd></div></dl><a className="text-link" href="/diagnose/">Go to Analyze ↗</a></article>
+      <form className="feedback-form" aria-labelledby="feedback-title"><h2 id="feedback-title">Send a message</h2><p className="small muted">Form layout preview. Sending is unavailable in PR1.</p><label>Your name<input name="name" autoComplete="name" placeholder="Name" disabled /></label><label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" disabled /></label><label>Message<textarea name="message" rows="5" placeholder="Your question" disabled /></label><button className="button primary" type="button" disabled>Send message</button></form></div>
+  </>;
+}
+
+export default function Site({ path = '/' }) {
+  const example = examples.find((e) => path === pathFor(e));
+  const isExamples = path.startsWith('/examples/');
+  let page;
+  if (path === '/') page = <Home />;
+  else if (path === '/examples/') page = <Catalogue />;
+  else if (example) page = <ExampleDetail example={example} />;
+  else if (path === '/diagnose/') page = <Analyze />;
+  else if (path === '/contacts/') page = <Contact />;
+  else page = <><PageIntro label="404" title="Page not found">This page is not part of the project.</PageIntro><a className="button primary" href="/">Back to Home</a></>;
+  return <div className="site-shell"><a className="skip-link" href="#main">Skip to content</a>
+    <div className="lightfall-bg" aria-hidden="true"><Lightfall colors={COLORS} backgroundColor="#101237" speed={0.3} streakCount={1} streakWidth={0.2} streakLength={1} glow={0.8} density={0.3} twinkle={0.5} zoom={1} backgroundGlow={0.3} opacity={0.5} /></div>
+    <header className="site-header container"><a className="brand" href="/" aria-label="Defish home"><img src="/logo.png" alt="Defish fish logo" width="34" height="38" /><span>Defish</span></a>
+      <nav aria-label="Main navigation"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/examples/" aria-current={isExamples ? 'page' : undefined}>Examples</a><a href="/examples/example-01/">Sample</a><a href="/diagnose/" aria-current={path === '/diagnose/' ? 'page' : undefined}>Analyze</a><a href="/contacts/" aria-current={path === '/contacts/' ? 'page' : undefined}>Contact</a></nav></header>
+    <main id="main" className="container">{page}</main>
+    <footer className="site-footer container"><a className="brand" href="/"><img src="/logo.png" alt="Defish fish logo" width="25" height="28" /><span>Defish</span></a><p>A closer look at aquarium health.</p><nav aria-label="Footer navigation"><a href="/examples/">Examples</a><a href="/contacts/">Contact</a></nav><p className="footer-note">Model predictions are hints, not confirmed diagnoses.</p></footer>
+  </div>;
+}

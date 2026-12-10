@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "1133878",
+    "title": "Poecilia reticulata Fry DSC04357 nevit.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Poecilia_reticulata_Fry_DSC04357_nevit.jpg/1280px-Poecilia_reticulata_Fry_DSC04357_nevit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Poecilia_reticulata_Fry_DSC04357_nevit.jpg",
+    "author": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "image_width": 1280,
+  "image_height": 1151,
+  "photo_sha256": "e04740b1c73575407a9c578db455020d20c7a7e35e3cb89017423f9ac0321126",
+  "elapsed_seconds": 0.958,
+  "detections": [
+    {
+      "bbox": [
+        675.6439615885416,
+        714.4677734375,
+        899.334228515625,
+        788.08544921875
+      ],
+      "det_confidence": 0.7856044769287109,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.9873410629018758,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.9873410629018758
+        },
+        {
+          "label": "plistophorosis",
+          "confidence": 0.006292275878373181
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.0020557766137688643
+        }
+      ]
+    },
+    {
+      "bbox": [
+        0.5780843098958334,
+        85.938720703125,
+        482.7720540364583,
+        1033.3377278645833
+      ],
+      "det_confidence": 0.3835257589817047,
+      "class": "healthy",
+      "class_confidence": 0.9810437381584873,
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.9810437381584873
+        },
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.016781407501945764
+        },
+        {
+          "label": "oodiniosis",
+          "confidence": 0.001186756594684433
+        }
+      ]
+    }
+  ]
+}

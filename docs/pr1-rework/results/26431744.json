@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "26431744",
+    "title": "Guppy Poecilia reticulata.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Guppy_Poecilia_reticulata.jpg/1280px-Guppy_Poecilia_reticulata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Guppy_Poecilia_reticulata.jpg",
+    "author": "Holger Krisp",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "image_width": 1280,
+  "image_height": 795,
+  "photo_sha256": "31b071e5327a4b4052946b7991ced65f617e0c5f51653f7e35cc82356bf21dc7",
+  "elapsed_seconds": 0.583,
+  "detections": [
+    {
+      "bbox": [
+        143.684814453125,
+        216.06241861979166,
+        1142.9667154947917,
+        575.2352701822916
+      ],
+      "det_confidence": 0.8384643197059631,
+      "class": "mycobacteriosis",
+      "class_confidence": 0.48069338051612265,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.48069338051612265
+        },
+        {
+          "label": "healthy",
+          "confidence": 0.45477160146774476
+        },
+        {
+          "label": "oodiniosis",
+          "confidence": 0.033361359178257825
+        }
+      ]
+    }
+  ]
+}

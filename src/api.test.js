@@ -15,6 +15,8 @@ const httpError = (status, data = {}) => Object.assign(new Error(`status ${statu
 
 beforeEach(() => {
   vi.resetAllMocks();
+  // Keep the API contract tests independent of the local development address.
+  vi.stubEnv('VITE_API_URL', undefined);
 });
 
 describe('apiUrl', () => {

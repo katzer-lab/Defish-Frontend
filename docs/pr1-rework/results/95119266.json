@@ -1,0 +1,43 @@
+{
+  "source": {
+    "id": "95119266",
+    "title": "Carassius auratus auratus (goldfish) 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Carassius_auratus_auratus_%28goldfish%29_1.jpg/1280px-Carassius_auratus_auratus_%28goldfish%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Carassius_auratus_auratus_(goldfish)_1.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "image_width": 1280,
+  "image_height": 797,
+  "photo_sha256": "7b49103fbcbb8cc0699848acd4d62a4514d01c6fd9b235d21733a83881399563",
+  "elapsed_seconds": 0.589,
+  "detections": [
+    {
+      "bbox": [
+        39.605712890625,
+        75.708740234375,
+        1220.4483235677083,
+        699.14501953125
+      ],
+      "det_confidence": 0.8397625684738159,
+      "class": "healthy",
+      "class_confidence": 0.36660388390143595,
+      "uncertain": true,
+      "top3": [
+        {
+          "label": "healthy",
+          "confidence": 0.36660388390143595
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.3659330639723868
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.09143248442951174
+        }
+      ]
+    }
+  ]
+}
