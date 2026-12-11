@@ -1,3 +1,5 @@
+> Historical baseline. Current PR4 packaging and owner-run update instructions: ../Defish-backend/docs/pr4/README.md. No production deployment was performed by the assistant.
+
 # Deployment
 
 The page is a static build. Everything dynamic is in the API ([Defish-backend](https://github.com/GKatzer/Defish-backend)).

@@ -1,0 +1,9 @@
+.git
+.env*
+*.env
+node_modules
+archive
+dist
+.claude
+docs
+*.log

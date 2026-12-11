@@ -1,4 +1,8 @@
 # Defish frontend — PR3 local revision
+## PR4 release packaging
+
+The main site remains https://defish.katzer.ru/ behind the existing host Caddy service; inference remains on its separate server. New Docker builds use pinned runtime dependencies and base-image digests. Deployment is performed by the owner; automated checks are local only. See [release and upgrade instructions](../Defish-backend/docs/pr4/README.md).
+
 
 English React/Vite interface with Manrope and the original Defish branding. PR3 reads public examples from PostgreSQL through the API and adds registration, login/logout, private automatic analysis history and saved feedback.
 
