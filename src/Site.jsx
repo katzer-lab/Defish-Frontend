@@ -3,7 +3,9 @@ import App from './App.jsx';
 import { DEFAULT_FILTERS, confidenceError, selectExamples, validateFeedback } from './interactions.js';
 import Lightfall from './Lightfall.jsx';
 import { classLabel } from './classLabels.js';
-import examples from './examples.json';
+import useRemote from './useRemote';
+import { requestJSON } from './api';
+import { AuthPage, HistoryPage } from './AccountPages';
 
 const COLORS = ['#A6C8FF', '#5227FF', '#FF9FFC'];
 const HOME_IDS = ['example-01', 'example-02', 'example-04', 'example-07', 'example-08', 'example-09'];
@@ -49,7 +51,7 @@ function PageIntro({ label, title, children }) {
   return <header className="page-intro"><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{children}</p></header>;
 }
 
-function Home() {
+function Home({ examples }) {
   const example = examples[0];
   return <>
     <section className="hero" aria-labelledby="hero-title">
@@ -65,14 +67,14 @@ function Home() {
       </article>
     </section>
     <section className="steps" aria-label="How it works"><article><span className="step-number">01</span><h2>Upload a photo</h2><p>Keep the fish visible and the photo in focus.</p></article><article><span className="step-number">02</span><h2>Select a fish</h2><p>Each detected fish gets its own outline.</p></article><article><span className="step-number">03</span><h2>Inspect the result</h2><p>See the crop, confidence, alternatives and advice.</p></article></section>
-    <section className="section" aria-labelledby="home-examples"><div className="section-heading"><div><p className="eyebrow">From photo to prediction</p><h2 id="home-examples">See what a result looks like</h2></div><a className="text-link" href="/examples/">All 15 examples <span aria-hidden="true">↗</span></a></div>
-      <ExampleGrid items={HOME_IDS.map((id) => examples.find((e) => e.id === id))} />
+    <section className="section" aria-labelledby="home-examples"><div className="section-heading"><div><p className="eyebrow">From photo to prediction</p><h2 id="home-examples">See what a result looks like</h2></div><a className="text-link" href="/examples/">All {examples.length} examples <span aria-hidden="true">↗</span></a></div>
+      <ExampleGrid items={HOME_IDS.map((id) => examples.find((e) => e.id === id)).filter(Boolean)} />
     </section>
     <aside className="model-note"><h2>A prediction needs context</h2><p>These are real outputs from the Defish models. A predicted class is a hint, not a confirmed diagnosis. Uncertain results stay marked; a fish health professional can help interpret symptoms.</p></aside>
   </>;
 }
 
-function Catalogue() {
+function Catalogue({ examples }) {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [confidence, setConfidence] = useState('0');
   const [showError, setShowError] = useState(false);
@@ -81,7 +83,7 @@ function Catalogue() {
   const diseases = [...new Set(examples.flatMap((e) => e.detections.map((d) => d.classification_class)))].filter((c) => c !== 'healthy').sort();
   const update = (key, value) => setFilters((previous) => ({ ...previous, [key]: value }));
   const reset = () => { setFilters(DEFAULT_FILTERS); setConfidence('0'); setShowError(false); };
-  return <><PageIntro label="Diagnostic examples" title="A result for every fish">Explore 15 photographs analyzed by the existing Defish pipeline. Open an example to inspect its boxes and per-fish predictions.</PageIntro>
+  return <><PageIntro label="Diagnostic examples" title="A result for every fish">Explore {examples.length} photographs analyzed by the existing Defish pipeline. Open an example to inspect its boxes and per-fish predictions.</PageIntro>
     <form className="filter-panel" aria-labelledby="filter-title" noValidate onReset={reset} onSubmit={(event) => {
       event.preventDefault(); setShowError(true);
       if (error) event.currentTarget.elements.confidence.focus();
@@ -113,11 +115,11 @@ function ExampleDetail({ example }) {
   </>;
 }
 
-function Analyze() {
+function Analyze({ examples, user }) {
   return <><PageIntro label="Photo analysis" title="Take a closer look">Upload an aquarium photo. When the result is ready, select a fish outline to see its predicted condition and confidence.</PageIntro>
-    <section className="analysis-workspace" aria-labelledby="upload-title"><div className="section-heading compact"><h2 id="upload-title">Your aquarium photo</h2><span className="pill">JPEG · PNG · HEIC</span></div><App embedded /><p className="small muted">Analysis uses the configured Defish API. Your upload is not added to the public examples catalogue.</p></section>
+    <section className="analysis-workspace" aria-labelledby="upload-title"><div className="section-heading compact"><h2 id="upload-title">Your aquarium photo</h2><span className="pill">JPEG · PNG · HEIC</span></div><App embedded /><p className="small muted">{user ? <>Completed analyses are saved in <a href="/history/">your private history</a>.</> : <>Guest analysis is temporary. <a href="/login/">Sign in</a> to keep a private history.</>} Your upload is not added to the public examples catalogue.</p></section>
     <section className="section" aria-labelledby="prepared-title"><div className="section-heading"><div><p className="eyebrow">Explore before uploading</p><h2 id="prepared-title">Prepared results</h2></div><a className="text-link" href="/examples/">Browse catalogue ↗</a></div><ExampleGrid items={examples.slice(0, 3)} /></section>
-    <section className="summary" aria-label="Prepared example dataset"><div><strong>15</strong><span>analyzed photos</span></div><div><strong>21</strong><span>fish detections</span></div><div><strong>3</strong><span>predicted classes represented</span></div><p>Summary of the prepared examples above.<br />Local model run: 10 December 2026.</p></section>
+    <section className="summary" aria-label="Prepared example dataset"><div><strong>{examples.length}</strong><span>analyzed photos</span></div><div><strong>{examples.reduce((n, e) => n + e.detections.length, 0)}</strong><span>fish detections</span></div><div><strong>{new Set(examples.flatMap((e) => e.detections.map((d) => d.classification_class))).size}</strong><span>predicted classes represented</span></div><p>Summary of the prepared examples above.<br />Local model run: 10 December 2026.</p></section>
   </>;
 }
 
@@ -126,12 +128,21 @@ function FeedbackForm() {
   const [touched, setTouched] = useState({});
   const [preview, setPreview] = useState(null);
   const errors = validateFeedback(values);
+  const [sending, setSending] = useState(false);
+  const [receipt, setReceipt] = useState(null);
+  const [sendError, setSendError] = useState('');
+  const send = async () => {
+    setSending(true); setSendError('');
+    try { setReceipt(await requestJSON('/feedback', { method: 'POST', json: preview })); }
+    catch (failure) { setSendError(typeof failure.response?.data?.detail === 'string' ? failure.response.data.detail : 'Could not save your message. Check your connection and try again.'); }
+    finally { setSending(false); }
+  };
   const change = (event) => {
     setValues((previous) => ({ ...previous, [event.target.name]: event.target.value }));
-    setPreview(null);
+    setPreview(null); setReceipt(null); setSendError('');
   };
   const field = (name) => ({
-    name, value: values[name], onChange: change,
+    name, value: values[name], onChange: change, disabled: sending,
     onBlur: () => setTouched((previous) => ({ ...previous, [name]: true })),
     'aria-labelledby': `feedback-${name}-label`,
     'aria-invalid': !!(touched[name] && errors[name]),
@@ -143,36 +154,52 @@ function FeedbackForm() {
     const firstError = Object.keys(errors)[0];
     if (firstError) event.currentTarget.elements[firstError].focus();
     else setPreview(Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()])));
-  }}><h2 id="feedback-title">Prepare a message</h2><p className="small muted">Check and preview your message here. It will not be sent or saved.</p>
+  }}><h2 id="feedback-title">Prepare a message</h2><p className="small muted">Preview your message, then send it to Defish.</p>
     <label><span id="feedback-name-label">Your name</span><input {...field('name')} autoComplete="name" placeholder="Name" required minLength="2" maxLength="80" />{message('name')}</label>
     <label><span id="feedback-email-label">Email</span><input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" required />{message('email')}</label>
     <label><span id="feedback-message-label">Message</span><textarea {...field('message')} rows="5" placeholder="Your question" required minLength="10" maxLength="2000" />{message('message')}</label>
-    <div className="feedback-actions"><button className="button primary" type="submit">Preview message</button><button className="button secondary" type="button" onClick={() => { setValues({ name: '', email: '', message: '' }); setTouched({}); setPreview(null); }}>Clear form</button></div>
-    {preview && <section className="message-preview" aria-labelledby="preview-title" role="status"><h3 id="preview-title">Message preview</h3><p className="small muted">Your message has not been sent or saved.</p><dl><div><dt>Name</dt><dd>{preview.name}</dd></div><div><dt>Email</dt><dd>{preview.email}</dd></div><div><dt>Message</dt><dd className="preview-text">{preview.message}</dd></div></dl></section>}
+    <div className="feedback-actions"><button className="button primary" type="submit" disabled={sending}>Preview message</button><button className="button secondary" type="button" disabled={sending} onClick={() => { setValues({ name: '', email: '', message: '' }); setTouched({}); setPreview(null); setReceipt(null); setSendError(''); }}>Clear form</button></div>
+    {preview && <section className="message-preview" aria-labelledby="preview-title" role="status"><h3 id="preview-title">Message preview</h3><p className="small muted">Review your message before sending it.</p><dl><div><dt>Name</dt><dd>{preview.name}</dd></div><div><dt>Email</dt><dd>{preview.email}</dd></div><div><dt>Message</dt><dd className="preview-text">{preview.message}</dd></div></dl>{sendError && <p className="field-error" role="alert">{sendError}</p>}{receipt ? <p className="status-note" role="status">Message received. Reference #{receipt.id}.</p> : <button className="button primary" type="button" onClick={send} disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>}</section>}
   </form>;
 }
 
 function Contact() {
-  return <><PageIntro label="Get in touch" title="Contact Defish">Questions about the project or a result? Prepare and preview a message using the form below.</PageIntro>
+  return <><PageIntro label="Get in touch" title="Contact Defish">Questions about the project or a result? Preview and send a message using the form below.</PageIntro>
     <div className="contact-grid"><article className="contact-details"><h2>A closer look starts here</h2><p>Defish connects aquarium photographs with per-fish model predictions.</p><dl><div><dt>Address</dt><dd>[Project address]</dd></div><div><dt>Phone</dt><dd>[Contact phone]</dd></div><div><dt>Email</dt><dd>[Contact email]</dd></div><div><dt>Hours</dt><dd>[Contact hours]</dd></div></dl><a className="text-link" href="/diagnose/">Go to Analyze ↗</a></article>
       <FeedbackForm /></div>
   </>;
 }
 
-export default function Site({ path = '/' }) {
-  const example = examples.find((e) => path === pathFor(e));
+export default function Site({ path = '/', initialExamples = null }) {
+  const detailMatch = /^\/examples\/([^/]+)\/$/.exec(path);
+  const historyMatch = /^\/history\/(\d+)\/$/.exec(path);
+  const needsCatalogue = ['/', '/examples/', '/diagnose/'].includes(path);
+  const catalogue = useRemote(needsCatalogue ? '/examples' : null, { initialData: initialExamples });
+  const detail = useRemote(detailMatch ? `/examples/${encodeURIComponent(detailMatch[1])}` : null);
+  const account = useRemote('/auth/me', { quiet401: true });
+  const examples = catalogue.data || [];
   const isExamples = path.startsWith('/examples/');
+  const [logoutError, setLogoutError] = useState('');
+  const logout = async () => {
+    try { await requestJSON('/auth/logout', { method: 'POST' }); window.location.assign('/login/'); }
+    catch { setLogoutError('Could not sign out. Please try again.'); }
+  };
   let page;
-  if (path === '/') page = <Home />;
-  else if (path === '/examples/') page = <Catalogue />;
-  else if (example) page = <ExampleDetail example={example} />;
-  else if (path === '/diagnose/') page = <Analyze />;
+  const resource = detailMatch ? detail : catalogue;
+  if ((needsCatalogue || detailMatch) && resource.loading) page = <p className="status-note" role="status">Loading diagnostic examples…</p>;
+  else if ((needsCatalogue || detailMatch) && resource.error) page = <section className="model-note" role="alert"><h1>Could not load examples</h1><p>{resource.error}</p><button className="button secondary" onClick={resource.reload}>Try again</button></section>;
+  else if (path === '/') page = examples.length ? <Home examples={examples} /> : <p>No examples have been published yet.</p>;
+  else if (path === '/examples/') page = <Catalogue examples={examples} />;
+  else if (detailMatch && detail.data) page = <ExampleDetail example={detail.data} />;
+  else if (path === '/diagnose/') page = <Analyze examples={examples} user={account.data} />;
   else if (path === '/contacts/') page = <Contact />;
+  else if (path === '/login/' || path === '/register/') page = <AuthPage register={path === '/register/'} />;
+  else if (path === '/history/' || historyMatch) page = <HistoryPage user={account.data} userLoading={account.loading} analysisId={historyMatch?.[1]} />;
   else page = <><PageIntro label="404" title="Page not found">This page is not part of the project.</PageIntro><a className="button primary" href="/">Back to Home</a></>;
   return <div className="site-shell"><a className="skip-link" href="#main">Skip to content</a>
     <div className="lightfall-bg" aria-hidden="true"><Lightfall colors={COLORS} backgroundColor="#101237" speed={0.3} streakCount={1} streakWidth={0.2} streakLength={1} glow={0.8} density={0.3} twinkle={0.5} zoom={1} backgroundGlow={0.3} opacity={0.5} /></div>
     <header className="site-header container"><a className="brand" href="/" aria-label="Defish home"><img src="/logo.png" alt="Defish fish logo" width="34" height="38" /><span>Defish</span></a>
-      <nav aria-label="Main navigation"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/examples/" aria-current={isExamples ? 'page' : undefined}>Examples</a><a href="/examples/example-01/">Sample</a><a href="/diagnose/" aria-current={path === '/diagnose/' ? 'page' : undefined}>Analyze</a><a href="/contacts/" aria-current={path === '/contacts/' ? 'page' : undefined}>Contact</a></nav></header>
+      <nav aria-label="Main navigation"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/examples/" aria-current={isExamples ? 'page' : undefined}>Examples</a><a href="/examples/example-01/">Sample</a><a href="/diagnose/" aria-current={path === '/diagnose/' ? 'page' : undefined}>Analyze</a><a href="/contacts/" aria-current={path === '/contacts/' ? 'page' : undefined}>Contact</a>{account.data ? <><a href="/history/" aria-current={path.startsWith('/history/') ? 'page' : undefined}>History</a><button type="button" onClick={logout}>Sign out</button></> : <a href="/login/" aria-current={path === '/login/' ? 'page' : undefined}>Sign in</a>}</nav></header>{logoutError && <p className="container field-error" role="alert">{logoutError}</p>}
     <main id="main" className="container">{page}</main>
     <footer className="site-footer container"><a className="brand" href="/"><img src="/logo.png" alt="Defish fish logo" width="25" height="28" /><span>Defish</span></a><p>A closer look at aquarium health.</p><nav aria-label="Footer navigation"><a href="/examples/">Examples</a><a href="/contacts/">Contact</a></nav><p className="footer-note">Model predictions are hints, not confirmed diagnoses.</p></footer>
   </div>;

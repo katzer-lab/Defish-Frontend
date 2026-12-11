@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import Site from './Site';
+import examples from './examples.json';
+vi.mock('./api', () => ({ requestJSON: vi.fn().mockRejectedValue({ response: { status: 401 } }) }));
 vi.mock('./Lightfall.jsx', () => ({ default: () => null }));
 
 it('filters immediately, links disease to result and resets every control', () => {
-  render(<Site path="/examples/" />);
+  render(<Site path="/examples/" initialExamples={examples} />);
   const form = screen.getByRole('form', { name: 'Browse examples' });
   const result = within(form).getByLabelText('Result');
   const disease = within(form).getByLabelText('Disease');
@@ -22,7 +24,7 @@ it('filters immediately, links disease to result and resets every control', () =
 });
 
 it('shows invalid confidence next to its field and keeps the last valid results', () => {
-  render(<Site path="/examples/" />);
+  render(<Site path="/examples/" initialExamples={examples} />);
   const confidence = screen.getByLabelText('Minimum confidence (%)');
   fireEvent.change(confidence, { target: { value: '101' } });
   fireEvent.blur(confidence);
@@ -46,7 +48,7 @@ it('validates feedback inline, previews it as text and clears a stale preview af
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(screen.getByText('<script>hello</script>', { selector: 'dd' })).toBeInTheDocument();
   expect(document.querySelector('.message-preview script')).toBeNull();
-  expect(screen.getByText('Your message has not been sent or saved.')).toBeInTheDocument();
+  expect(screen.getByText('Review your message before sending it.')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Bob' } });
   expect(screen.queryByText('Message preview')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Clear form' }));

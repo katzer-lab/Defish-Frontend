@@ -261,6 +261,7 @@ useEffect(() => {
       {result && !result.error && result.status !== 'canceled' &&(
         <div className="result">
           <h2>Analysis result:</h2>
+          {!savedResult && result.saved && <p><a className="text-link" href={`/history/${result.id}/`}>Open in your history ↗</a></p>}
    <div className="result-content">
           {(result.photoUrl || result.original_image) ? (
             <div className="image-wrapper">

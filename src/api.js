@@ -48,19 +48,19 @@ export function describeError(err) {
 }
 
 // Keep timeout and caller cancellation independent, and release timers/listeners after every request.
-async function requestJSON(path, { method = 'GET', body, signal, timeout = POLL_REQUEST_TIMEOUT_MS } = {}) {
+export async function requestJSON(path, { method = 'GET', body, json, signal, timeout = POLL_REQUEST_TIMEOUT_MS } = {}) {
   if (signal?.aborted) throw abortError();
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(abort, timeout);
   try {
-    const response = await fetch(`${apiUrl()}${path}`, { method, body, signal: controller.signal });
+    const response = await fetch(`${apiUrl()}${path}`, { method, body: json === undefined ? body : JSON.stringify(json), credentials: 'include', headers: json === undefined ? undefined : { 'Content-Type': 'application/json' }, signal: controller.signal });
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
       throw Object.assign(new Error(`HTTP ${response.status}`), { response: { status: response.status, data } });
     }
-    return await response.json();
+    return response.status === 204 ? null : await response.json();
   } catch (error) {
     if (signal?.aborted) throw abortError();
     if (controller.signal.aborted) throw new DOMException('Request timed out', 'TimeoutError');

@@ -1,37 +1,39 @@
-# Defish — PR2 local revision
+# Defish frontend — PR3 local revision
 
-Defish analyzes aquarium photographs and shows per-fish boxes, condition predictions, confidence and recommendations. PR2 activates catalogue filters and feedback validation/preview and moves the existing API client to native `fetch`. English UI, Manrope, original branding and real prepared examples are retained.
+English React/Vite interface with Manrope and the original Defish branding. PR3 reads public examples from PostgreSQL through the API and adds registration, login/logout, private automatic analysis history and saved feedback.
 
 ## Run locally
 
-Use Node.js 22.12+ (tests checked with Node.js 26.10).
+Start the local backend from its source directory with `docker compose -f compose.local.yaml up -d --build`. It listens on `127.0.0.1:18011` and imports the public catalogue. Then:
 
 ```sh
 npm ci
-VITE_API_URL=http://127.0.0.1:18001 npm run dev -- --host 127.0.0.1
+VITE_API_URL=/api npm run dev -- --host 127.0.0.1
 ```
 
-Install dependencies with `npm ci` before the first launch. The delivered source excludes `node_modules` and environment files. Prepared examples and both PR2 forms work without a backend; new uploads need a running local Defish API. Set `VITE_API_URL` before starting/building.
+`npm ci` is required before the first launch; `node_modules` is excluded from coursework archives. Vite proxies `/api` to `http://127.0.0.1:18011`. Use same-origin `/api` for cookies and private image crops. `LOCAL_API_TARGET` can point the proxy at a different **local** API.
 
 ```sh
 npm test
 npm run lint
-VITE_API_URL=http://127.0.0.1:18001 npm run build
-npm run preview -- --host 127.0.0.1 --port 5179
+VITE_API_URL=/api npm run build
+npm run preview -- --host 127.0.0.1 --port 5180
 ```
 
-The build prerenders 20 HTML pages with shared `dist/assets/style.css`. React hydrates the same markup, preserving interactive boxes and analysis. Routes: `/`, `/examples/`, `/examples/example-01/` through `example-15/`, `/diagnose/`, `/contacts/`, `/404.html`.
+The build prerenders 23 HTML shells; dynamic history URLs mount the correct component. Public catalogue data comes from the server at runtime. The earlier JSON snapshot is retained only for build route names and test fixtures, not as a runtime fallback.
+
+## Pages
+
+- `/`, `/examples/`, `/examples/{slug}/`: server-backed public examples; the existing filters/sorting remain.
+- `/diagnose/`: original analyzer. Guests receive a temporary result; signed-in users automatically save successful analyses.
+- `/contacts/`: validation, preview and server-side saving of a message. No email delivery.
+- `/register/`, `/login/`: account forms.
+- `/history/`, `/history/{id}/`: owner-only analysis history, original photo, boxes and diagnosis panel.
+
+The backend checks access to results, private images, tasks and cancellation. Hiding a link is not the access check. Photographs and full results survive Redis loss and service restart; new photographs still require the local inference service and its existing model files.
 
 ## Where to edit
 
-- `src/Site.jsx`: pages, catalogue controls, feedback form and preview.
-- `src/interactions.js`: selection/sorting rules and field validation.
-- `src/index.css`: `@font-face`, fonts/colours, layout, form states and breakpoints.
-- `src/App.jsx` and `src/App.css`: original analyzer, image crop and diagnosis panel.
-- `src/api.js`: native fetch requests, polling, timeout and cancellation.
-- `src/examples.json`: real recorded predictions; no fabricated classes or confidences.
+`src/index.css` defines fonts, colours and page/form layout. `src/App.css` styles the original analyzer. `src/Site.jsx` contains public pages and feedback; `src/AccountPages.jsx` contains account/history views. `src/useRemote.js` loads server resources. `src/api.js` retains native fetch, polling, timeout and cancellation. `src/App.jsx` retains HEIC conversion, original-coordinate boxes, crops, confidence, uncertainty, alternatives, advice, keyboard operation and resizing.
 
-[PR2 behavior, API contract and check details](docs/pr2/README.md).
-[PR1 specification](docs/pr1/TZ.md), [photograph credits](docs/pr1/CREDITS.md), [original inference and hashes](docs/pr1-rework/README.md).
-
-55 tests, ESLint and build pass. Browser checks cover desktop/360 px, real local inference, cache, cancellation, offline/recovery and boxes/crops/keyboard. Protocols are in `docs/pr2/checks`; unit transport mocks are separate from the genuine browser/API checks. The two new forms do not save or send messages. No production deployment was performed. PR1 materials describe the earlier stage and are retained separately.
+60 tests, ESLint and build pass. Real local browser checks cover two isolated accounts, a guest, saved feedback, persistence after restart/cache clearing and 360 px layouts, with no final React page errors or horizontal overflow. No production deployment was performed. Earlier stage documentation is retained under `docs/pr1` and `docs/pr2`.

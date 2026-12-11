@@ -12,6 +12,9 @@ const routes = [
   ...examples.map((e) => [`/examples/${e.id}/`, `${e.title} — Defish`]),
   ['/diagnose/', 'Analyze a photo — Defish'],
   ['/contacts/', 'Contact — Defish'],
+  ['/login/', 'Sign in — Defish'],
+  ['/register/', 'Create account — Defish'],
+  ['/history/', 'Your analysis history — Defish'],
   ['/404/', 'Page not found — Defish'],
 ];
 const template = await readFile('dist/index.html', 'utf8');
@@ -21,7 +24,7 @@ try {
   for (const [path, title] of routes) {
     const markup = renderToString(createElement(Site, { path }));
     const output = path === '/404/' ? 'dist/404.html' : join('dist', path, 'index.html');
-    const html = template.replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
+    const html = template.replace('<div id="root"></div>', `<div id="root" data-route="${path}">${markup}</div>`)
       .replace('<title>Defish</title>', `<title>${title}</title>`);
     await mkdir(dirname(output), { recursive: true });
     await writeFile(output, html);
