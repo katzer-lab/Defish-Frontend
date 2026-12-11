@@ -6,11 +6,13 @@
   "settings_only_update_fields": true,
   "native_TOC": true,
   "bookmarks": 11,
-  "figures": 11,
+  "figures": 8,
   "scope": "PR1 only; local checks only",
-  "final_pages": 21,
+  "report_filename": "Отчет_ПР1_Defish_исправленный.docx",
+  "final_pages": 15,
   "all_11_TOC_page_references_match": true,
   "all_pages_reviewed": true,
-  "first_page_number_suppressed": true,
-  "reference_and_final_render_compared": true
+  "cover_identical_to_previous_version": true,
+  "structure": "Introduction; PR1 sections 1.1–1.6; conclusion; sources; appendix A",
+  "content_revision": "Removed repetition and unrelated model/API details; page composition and checks presented concisely; all five desktop/mobile views retained."
 }

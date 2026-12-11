@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "base": "http://127.0.0.1:5179",
+  "api": "http://127.0.0.1:18001",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:18001/analyze",
+      "status": 200,
+      "method": "POST",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:18001/analyze-result/698f5f77-1d3e-46e4-a300-4cb03d758729",
+      "status": 200,
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:18001/analyze-result/698f5f77-1d3e-46e4-a300-4cb03d758729",
+      "status": 200,
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:18001/analyze-result/698f5f77-1d3e-46e4-a300-4cb03d758729",
+      "status": 200,
+      "method": "GET",
+      "type": "fetch"
+    }
+  ],
+  "consoleErrors": [],
+  "filteredTitles": [
+    "Orange betta",
+    "Two guppies"
+  ],
+  "healthyPhotos": 11,
+  "feedback": {
+    "errors": 3,
+    "preview": true,
+    "noSubmission": true
+  },
+  "mobileOverflow": false,
+  "uploadResponse": {
+    "task_id": "698f5f77-1d3e-46e4-a300-4cb03d758729",
+    "cached": false,
+    "message": "Task submitted successfully",
+    "result": null
+  },
+  "rectangles": 1,
+  "stroke": "red",
+  "crop": true,
+  "keyboard": true,
+  "recovery": true,
+  "cached": true,
+  "offlineMessage": "Could not reach the server. Check your connection.",
+  "retryEnabled": true,
+  "cancellation": {
+    "status": "canceled",
+    "message": "Analysis canceled by user",
+    "task_id": "123bcf49-5267-49ed-b5c7-937a1000ed7a"
+  },
+  "cancellation_setup": "Local worker paused before enqueue and resumed after cancellation; no response mocking."
+}

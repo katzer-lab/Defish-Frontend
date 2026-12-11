@@ -1,0 +1,8 @@
+{
+  "task": "0f9fb72c-286e-42c5-bd4b-d5b3bd3f78ec",
+  "setup": "Local worker paused, real task enqueued; no mock response",
+  "loadingText": "Analyzing…",
+  "cancellation": {
+    "status": "canceled"
+  }
+}

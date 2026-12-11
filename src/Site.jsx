@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import App from './App.jsx';
+import { DEFAULT_FILTERS, confidenceError, selectExamples, validateFeedback } from './interactions.js';
 import Lightfall from './Lightfall.jsx';
 import { classLabel } from './classLabels.js';
 import examples from './examples.json';
@@ -71,10 +73,32 @@ function Home() {
 }
 
 function Catalogue() {
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [confidence, setConfidence] = useState('0');
+  const [showError, setShowError] = useState(false);
+  const error = confidenceError(confidence);
+  const items = selectExamples(examples, filters);
+  const diseases = [...new Set(examples.flatMap((e) => e.detections.map((d) => d.classification_class)))].filter((c) => c !== 'healthy').sort();
+  const update = (key, value) => setFilters((previous) => ({ ...previous, [key]: value }));
+  const reset = () => { setFilters(DEFAULT_FILTERS); setConfidence('0'); setShowError(false); };
   return <><PageIntro label="Diagnostic examples" title="A result for every fish">Explore 15 photographs analyzed by the existing Defish pipeline. Open an example to inspect its boxes and per-fish predictions.</PageIntro>
-    <section className="filter-panel" aria-labelledby="filter-title"><h2 id="filter-title">Browse examples</h2><p className="small muted">Filter and sort controls are a layout preview for this practical.</p>
-      <div className="filter-fields"><label>Search<input type="search" placeholder="Fish or predicted condition" disabled /></label><label>Predicted class<select disabled defaultValue="all"><option value="all">All predictions</option><option>Fin rot</option><option>Mycobacteriosis</option><option>Healthy</option></select></label><label>Sort by<select disabled defaultValue="curated"><option value="curated">Curated order</option><option>Confidence</option></select></label></div>
-    </section><div className="section-heading compact"><h2>15 prepared analyses</h2><span className="small muted">Model run: 10 December 2026</span></div><ExampleGrid items={examples} />
+    <form className="filter-panel" aria-labelledby="filter-title" noValidate onReset={reset} onSubmit={(event) => {
+      event.preventDefault(); setShowError(true);
+      if (error) event.currentTarget.elements.confidence.focus();
+    }}><h2 id="filter-title">Browse examples</h2><p className="small muted" id="filter-help">Results update as you type. A photo is unhealthy when at least one fish has a disease prediction. The disease and confidence must match the same fish.</p>
+      <div className="filter-fields">
+        <label className="search-field">Search<input type="search" name="search" placeholder="Fish or predicted condition" value={filters.search} onChange={(e) => update('search', e.target.value)} /></label>
+        <label>Result<select name="result" value={filters.result} onChange={(e) => setFilters((previous) => ({ ...previous, result: e.target.value, disease: e.target.value === 'healthy' ? 'all' : previous.disease }))}><option value="all">All results</option><option value="healthy">Healthy</option><option value="unhealthy">Unhealthy</option></select></label>
+        <label>Disease<select name="disease" value={filters.disease} disabled={filters.result === 'healthy'} onChange={(e) => setFilters((previous) => ({ ...previous, disease: e.target.value, result: e.target.value === 'all' ? previous.result : 'unhealthy' }))}><option value="all">All diseases</option>{diseases.map((d) => <option key={d} value={d}>{classLabel(d)}</option>)}</select></label>
+        <label><span id="confidence-label">Minimum confidence (%)</span><input aria-labelledby="confidence-label" type="number" name="confidence" min="0" max="100" step="any" required value={confidence} aria-invalid={showError && !!error} aria-describedby={showError && error ? 'confidence-error' : 'filter-help'} onBlur={() => setShowError(true)} onChange={(e) => {
+          const value = e.target.value; setConfidence(value);
+          if (!confidenceError(value)) update('minConfidence', Number(value));
+        }} />{showError && error && <span className="field-error" id="confidence-error" role="alert">{error} Showing the last valid results.</span>}</label>
+        <label>Sort by<select name="sort" value={filters.sort} onChange={(e) => update('sort', e.target.value)}><option value="curated">Curated order</option><option value="confidence-desc">Confidence: high to low</option><option value="confidence-asc">Confidence: low to high</option><option value="title">Title: A–Z</option></select></label>
+      </div>
+      <div className="filter-actions"><button className="button secondary" type="reset">Reset filters</button><span className="small muted">All predictions remain visible in matching photographs.</span></div>
+    </form><div className="section-heading compact"><h2 role="status" aria-live="polite">{items.length} of {examples.length} examples</h2><span className="small muted">Model run: 10 December 2026</span></div>
+    {items.length ? <ExampleGrid items={items} /> : <div className="empty-results"><h2>No matching examples</h2><p>Try a different search, disease or confidence threshold.</p><button className="button secondary" type="button" onClick={reset}>Reset filters</button></div>}
     <p className="small muted source-note">Photographs: Wikimedia Commons. Author, licence and source are listed with each example. Classifications are model predictions; disease ground truth is not established.</p>
   </>;
 }
@@ -97,10 +121,41 @@ function Analyze() {
   </>;
 }
 
+function FeedbackForm() {
+  const [values, setValues] = useState({ name: '', email: '', message: '' });
+  const [touched, setTouched] = useState({});
+  const [preview, setPreview] = useState(null);
+  const errors = validateFeedback(values);
+  const change = (event) => {
+    setValues((previous) => ({ ...previous, [event.target.name]: event.target.value }));
+    setPreview(null);
+  };
+  const field = (name) => ({
+    name, value: values[name], onChange: change,
+    onBlur: () => setTouched((previous) => ({ ...previous, [name]: true })),
+    'aria-labelledby': `feedback-${name}-label`,
+    'aria-invalid': !!(touched[name] && errors[name]),
+    'aria-describedby': touched[name] && errors[name] ? `${name}-error` : undefined,
+  });
+  const message = (name) => touched[name] && errors[name] && <span id={`${name}-error`} className="field-error" role="alert">{errors[name]}</span>;
+  return <form className="feedback-form" aria-labelledby="feedback-title" noValidate onSubmit={(event) => {
+    event.preventDefault(); setTouched({ name: true, email: true, message: true }); setPreview(null);
+    const firstError = Object.keys(errors)[0];
+    if (firstError) event.currentTarget.elements[firstError].focus();
+    else setPreview(Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()])));
+  }}><h2 id="feedback-title">Prepare a message</h2><p className="small muted">Check and preview your message here. It will not be sent or saved.</p>
+    <label><span id="feedback-name-label">Your name</span><input {...field('name')} autoComplete="name" placeholder="Name" required minLength="2" maxLength="80" />{message('name')}</label>
+    <label><span id="feedback-email-label">Email</span><input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" required />{message('email')}</label>
+    <label><span id="feedback-message-label">Message</span><textarea {...field('message')} rows="5" placeholder="Your question" required minLength="10" maxLength="2000" />{message('message')}</label>
+    <div className="feedback-actions"><button className="button primary" type="submit">Preview message</button><button className="button secondary" type="button" onClick={() => { setValues({ name: '', email: '', message: '' }); setTouched({}); setPreview(null); }}>Clear form</button></div>
+    {preview && <section className="message-preview" aria-labelledby="preview-title" role="status"><h3 id="preview-title">Message preview</h3><p className="small muted">Your message has not been sent or saved.</p><dl><div><dt>Name</dt><dd>{preview.name}</dd></div><div><dt>Email</dt><dd>{preview.email}</dd></div><div><dt>Message</dt><dd className="preview-text">{preview.message}</dd></div></dl></section>}
+  </form>;
+}
+
 function Contact() {
-  return <><PageIntro label="Get in touch" title="Contact Defish">Questions about the project or a result? The contact details and feedback form below are placeholders for this practical.</PageIntro>
+  return <><PageIntro label="Get in touch" title="Contact Defish">Questions about the project or a result? Prepare and preview a message using the form below.</PageIntro>
     <div className="contact-grid"><article className="contact-details"><h2>A closer look starts here</h2><p>Defish connects aquarium photographs with per-fish model predictions.</p><dl><div><dt>Address</dt><dd>[Project address]</dd></div><div><dt>Phone</dt><dd>[Contact phone]</dd></div><div><dt>Email</dt><dd>[Contact email]</dd></div><div><dt>Hours</dt><dd>[Contact hours]</dd></div></dl><a className="text-link" href="/diagnose/">Go to Analyze ↗</a></article>
-      <form className="feedback-form" aria-labelledby="feedback-title"><h2 id="feedback-title">Send a message</h2><p className="small muted">Form layout preview. Sending is unavailable in PR1.</p><label>Your name<input name="name" autoComplete="name" placeholder="Name" disabled /></label><label>Email<input name="email" type="email" autoComplete="email" placeholder="you@example.com" disabled /></label><label>Message<textarea name="message" rows="5" placeholder="Your question" disabled /></label><button className="button primary" type="button" disabled>Send message</button></form></div>
+      <FeedbackForm /></div>
   </>;
 }
 

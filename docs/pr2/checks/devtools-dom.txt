@@ -1,0 +1,87 @@
+- navigation "Main toolbar":
+  - toolbar:
+    - button "Select an element in the page to inspect it - Ctrl + Shift + C"
+    - button "Toggle screencast"
+  - tablist "Panels":
+    - tab "Elements"
+    - tab "Console"
+    - tab "Sources"
+    - tab "Network" [selected]
+    - tab "Performance"
+    - tab "Memory"
+    - tab "Application"
+    - tab "Security"
+    - tab "Lighthouse"
+    - tab "Recorder"
+  - toolbar:
+    - button "Settings - F1 - Shift + ?"
+    - button "Customize and control DevTools":
+      - button "Customize and control DevTools"
+- tabpanel "Network panel":
+  - toolbar:
+    - button "Stop recording network log - Ctrl + E" [pressed]
+    - button "Clear network log - Ctrl + L"
+    - button "Filter" [pressed]
+    - button "Search"
+    - checkbox "Keep log"
+    - text: Keep log
+    - checkbox "Disable cache"
+    - text: Disable cache
+    - combobox "Throttling"
+    - button "More network conditions…"
+    - button "Import HAR file…"
+    - button "Export HAR (sanitized)…"
+    - button "Network settings"
+  - toolbar:
+    - combobox "Filter"
+  - checkbox "Invert"
+  - text: Invert
+  - button "Show only/hide requests": More filters
+  - listbox "Request types to include":
+    - option "All"
+    - option "Fetch/XHR" [selected]
+    - option "Doc"
+    - option "CSS"
+    - option "JS"
+    - option "Font"
+    - option "Img"
+    - option "Media"
+    - option "Manifest"
+    - option "Socket"
+    - option "Wasm"
+    - option "Other"
+  - group "Overview grid window":
+    - text: 0 ms 200 ms 400 ms 600 ms 800 ms 1,000 ms 1,200 ms 1,400 ms 1,600 ms 1,800 ms 2,000 ms 2,200 ms 2,400 ms 2,600 ms 2,800 ms 3,000 ms 3,200 ms
+    - slider "Left resizer"
+    - slider "Right resizer"
+  - application:
+    - table:
+      - rowgroup:
+        - row "Name - Sortable column. Press enter to sort.":
+          - columnheader "Name - Sortable column. Press enter to sort.": Name
+      - rowgroup:
+        - row "Fetch analyze":
+          - cell "Fetch analyze":
+            - img "Fetch"
+            - text: analyze
+  - status: "1 / 12 requests 364 kB / 688 kB transferred 364 kB / 1,362 kB resources Finish: 2.69 s DOMContentLoaded: 125 ms Load: 127 ms"
+  - toolbar:
+    - button "Close"
+  - tablist:
+    - tab "Headers" [selected]
+    - tab "Payload"
+    - tab "Preview"
+    - tab "Response"
+    - tab "Initiator"
+    - tab "Timing"
+  - group "General": General Request URL http://127.0.0.1:18001/analyze Request method POST Status code 200 OK Remote address 127.0.0.1:18001 Referrer policy strict-origin-when-cross-origin
+  - group "Response headers":
+    - text: Response headers
+    - checkbox "Raw"
+    - text: Raw access-control-allow-origin * content-length 363942 content-type application/json date Thu, 10 Dec 2026 23:41:17 GMT server uvicorn
+  - group "Request headers":
+    - text: Request headers
+    - checkbox "Raw"
+    - text: Raw accept */* accept-encoding gzip, deflate, br, zstd accept-language en-US,en;q=0.9 cache-control no-cache connection keep-alive content-length 178567 content-type multipart/form-data; boundary=----WebKitFormBoundaryUxgv0eEUZufgLfmN host 127.0.0.1:18001 origin http://127.0.0.1:5179 pragma no-cache referer http://127.0.0.1:5179/ sec-ch-ua "Not-A.Brand";v="99", "Google Chrome";v="157", "Chromium";v="157" sec-ch-ua-mobile ?0 sec-ch-ua-platform "Linux" sec-fetch-dest empty sec-fetch-mode cors sec-fetch-site same-site user-agent Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36
+- alert: "Network Log row Name: analyze, Status: 200OK, Type: fetch, Initiator: Script, Size: 364 kB364 kB, Time: 29 ms22 ms"
+- status

@@ -1,5 +1,4 @@
 // api.js: calls to the Defish API (Defish-backend) and the polling loop
-import axios from 'axios';
 
 export const POLL_INTERVAL_MS = 1000;
 export const POLL_MAX_ATTEMPTS = 420;          // about seven minutes at one request per second
@@ -20,7 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-export const isAborted = (err) => err?.name === 'AbortError' || axios.isCancel(err);
+export const isAborted = (err) => err?.name === 'AbortError';
 
 const abortError = () => new DOMException('Aborted', 'AbortError');
 
@@ -36,6 +35,7 @@ export function describeFailure(message = '') {
 // Text for an error of a request (upload or poll).
 export function describeError(err) {
   if (err instanceof ApiError) return err.message;
+  if (err?.name === 'TimeoutError') return 'The request timed out. Try again.';
   const status = err?.response?.status;
   if (status === 413) {
     const limit = /larger than ([\d.]+) MB/.exec(err.response.data?.detail ?? '');
@@ -47,15 +47,39 @@ export function describeError(err) {
   return 'Could not complete the analysis.';
 }
 
+// Keep timeout and caller cancellation independent, and release timers/listeners after every request.
+async function requestJSON(path, { method = 'GET', body, signal, timeout = POLL_REQUEST_TIMEOUT_MS } = {}) {
+  if (signal?.aborted) throw abortError();
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal?.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(abort, timeout);
+  try {
+    const response = await fetch(`${apiUrl()}${path}`, { method, body, signal: controller.signal });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw Object.assign(new Error(`HTTP ${response.status}`), { response: { status: response.status, data } });
+    }
+    return await response.json();
+  } catch (error) {
+    if (signal?.aborted) throw abortError();
+    if (controller.signal.aborted) throw new DOMException('Request timed out', 'TimeoutError');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
 export async function submitPhoto(file, { signal } = {}) {
   const formData = new FormData();
   formData.append('image', file);
-  const { data } = await axios.post(`${apiUrl()}/analyze`, formData, { signal, timeout: UPLOAD_TIMEOUT_MS });
-  return data;
+  // Let the browser set the multipart boundary.
+  return requestJSON('/analyze', { method: 'POST', body: formData, signal, timeout: UPLOAD_TIMEOUT_MS });
 }
 
 export async function cancelTask(taskId) {
-  await axios.post(`${apiUrl()}/cancel/${taskId}`);
+  await requestJSON(`/cancel/${encodeURIComponent(taskId)}`, { method: 'POST' });
 }
 
 function sleep(ms, signal) {
@@ -86,10 +110,7 @@ export async function pollResult(taskId, {
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     if (signal?.aborted) throw abortError();
     try {
-      const { data } = await axios.get(`${apiUrl()}/analyze-result/${taskId}`, {
-        signal,
-        timeout: POLL_REQUEST_TIMEOUT_MS,
-      });
+      const data = await requestJSON(`/analyze-result/${encodeURIComponent(taskId)}`, { signal });
       errors = 0;
       if (data.status === 'failed') throw new ApiError(describeFailure(data.message), { kind: 'failed' });
       if (!data.status || data.status === 'done' || data.status === 'canceled') return data;

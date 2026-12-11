@@ -1,0 +1,7 @@
+{
+  "network": "offline",
+  "loadedCatalogueFilter": true,
+  "inlineValidation": true,
+  "feedbackPreview": true,
+  "usesStorage": false
+}

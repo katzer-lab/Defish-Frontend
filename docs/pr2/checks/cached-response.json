@@ -1,0 +1,38 @@
+{
+  "id": "2",
+  "diagnosis": "mycobacteriosis",
+  "confidence": 0.9368778306917944,
+  "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves.",
+  "original_image": "[base64 omitted]",
+  "image_format": "jpeg",
+  "image_width": 1280,
+  "image_height": 960,
+  "detections": [
+    {
+      "x_min": 0,
+      "y_min": 15.760009765625,
+      "x_max": 1159.7748209635417,
+      "y_max": 920.09375,
+      "detection_class": "0",
+      "detection_confidence": 0.6681274771690369,
+      "classification_class": "mycobacteriosis",
+      "classification_confidence": 0.9368778306917944,
+      "recommendations": "Mycobacteriosis (fish tuberculosis). A chronic disease that is hard to cure. Recommendations: isolate the sick fish; if the damage is severe, euthanise it to avoid infecting the others; thoroughly disinfect the aquarium and equipment. The pathogen is dangerous to humans: wear gloves.",
+      "uncertain": false,
+      "top3": [
+        {
+          "label": "mycobacteriosis",
+          "confidence": 0.9368778306917944
+        },
+        {
+          "label": "dermatomycosis",
+          "confidence": 0.024023181203297477
+        },
+        {
+          "label": "hexamitosis",
+          "confidence": 0.020475669578779946
+        }
+      ]
+    }
+  ]
+}
