@@ -15,7 +15,6 @@ export default defineConfig(({ command, mode }) => {
     plugins: [react()],
     build: {
       cssCodeSplit: false,
-      rollupOptions: { output: { assetFileNames: (asset) => asset.names?.some((name) => name.endsWith('.css')) ? 'assets/style.css' : 'assets/[name]-[hash][extname]' } },
     },
     preview: { proxy },
     server: {

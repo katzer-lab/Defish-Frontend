@@ -215,6 +215,7 @@ const Lightfall = ({
     rendererRef.current = renderer;
     const gl = renderer.gl;
     const canvas = gl.canvas;
+    canvas.style.display = 'block';
 
     container.appendChild(canvas);
 
@@ -261,7 +262,6 @@ const Lightfall = ({
     const resize = () => {
       const rect = container.getBoundingClientRect();
       renderer.setSize(rect.width, rect.height);
-      canvas.removeAttribute('style');
       uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1];
     };
 

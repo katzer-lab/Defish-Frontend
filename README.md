@@ -26,6 +26,8 @@ npm run preview -- --host 127.0.0.1 --port 5180
 
 The build prerenders 23 HTML shells; dynamic history URLs mount the correct component. Public catalogue data comes from the server at runtime. The earlier JSON snapshot is retained only for build route names and test fixtures, not as a runtime fallback.
 
+Production builds use `/api` on the same origin. The public Caddy host must proxy `/api/*` to the backend with the `/api` prefix removed, before the SPA fallback. HTML must be revalidated (`Cache-Control: no-cache`); Vite gives CSS and JavaScript content hashes so a new release cannot reuse an old stylesheet URL.
+
 ## Pages
 
 - `/`, `/examples/`, `/examples/{slug}/`: server-backed public examples; the existing filters/sorting remain.
