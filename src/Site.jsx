@@ -178,7 +178,8 @@ export default function Site({ path = '/', initialExamples = null }) {
   const detail = useRemote(detailMatch ? `/examples/${encodeURIComponent(detailMatch[1])}` : null);
   const account = useRemote('/auth/me', { quiet401: true });
   const examples = catalogue.data || [];
-  const isExamples = path.startsWith('/examples/');
+  const isSample = path === '/examples/example-01/';
+  const isExamples = path.startsWith('/examples/') && !isSample;
   const [logoutError, setLogoutError] = useState('');
   const logout = async () => {
     try { await requestJSON('/auth/logout', { method: 'POST' }); window.location.assign('/login/'); }
@@ -199,7 +200,7 @@ export default function Site({ path = '/', initialExamples = null }) {
   return <div className="site-shell"><a className="skip-link" href="#main">Skip to content</a>
     <div className="lightfall-bg" aria-hidden="true"><Lightfall colors={COLORS} backgroundColor="#101237" speed={0.3} streakCount={1} streakWidth={0.2} streakLength={1} glow={0.8} density={0.3} twinkle={0.5} zoom={1} backgroundGlow={0.3} opacity={0.5} /></div>
     <header className="site-header container"><a className="brand" href="/" aria-label="Defish home"><img src="/logo.png" alt="Defish fish logo" width="34" height="38" /><span>Defish</span></a>
-      <nav aria-label="Main navigation"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/examples/" aria-current={isExamples ? 'page' : undefined}>Examples</a><a href="/examples/example-01/">Sample</a><a href="/diagnose/" aria-current={path === '/diagnose/' ? 'page' : undefined}>Analyze</a><a href="/contacts/" aria-current={path === '/contacts/' ? 'page' : undefined}>Contact</a>{account.data ? <><a href="/history/" aria-current={path.startsWith('/history/') ? 'page' : undefined}>History</a><button type="button" onClick={logout}>Sign out</button></> : <a href="/login/" aria-current={path === '/login/' ? 'page' : undefined}>Sign in</a>}</nav></header>{logoutError && <p className="container field-error" role="alert">{logoutError}</p>}
+      <nav aria-label="Main navigation"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/examples/" aria-current={isExamples ? 'page' : undefined}>Examples</a><a href="/examples/example-01/" aria-current={isSample ? 'page' : undefined}>Sample</a><a href="/diagnose/" aria-current={path === '/diagnose/' ? 'page' : undefined}>Analyze</a><a href="/contacts/" aria-current={path === '/contacts/' ? 'page' : undefined}>Contact</a>{account.data ? <><a href="/history/" aria-current={path.startsWith('/history/') ? 'page' : undefined}>History</a><button type="button" onClick={logout}>Sign out</button></> : <a href="/login/" aria-current={path === '/login/' ? 'page' : undefined}>Sign in</a>}</nav></header>{logoutError && <p className="container field-error" role="alert">{logoutError}</p>}
     <main id="main" className="container">{page}</main>
     <footer className="site-footer container"><a className="brand" href="/"><img src="/logo.png" alt="Defish fish logo" width="25" height="28" /><span>Defish</span></a><p>A closer look at aquarium health.</p><nav aria-label="Footer navigation"><a href="/examples/">Examples</a><a href="/contacts/">Contact</a></nav><p className="footer-note">Model predictions are hints, not confirmed diagnoses.</p></footer>
   </div>;
